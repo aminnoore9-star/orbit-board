@@ -304,10 +304,10 @@ impl eframe::App for OrbitBoardApp {
             // === TOP HEADER BAR ===
             // Tint the header with the active palette so every theme reads as a
             // designed surface rather than a flat window.
-            let header_rect = egui::Rect::from_min_size(
-                ui.cursor().min,
-                Vec2::new(ui.available_width(), 30.0),
-            );
+            let header_origin = ui.cursor().min;
+            let header_width = ui.available_width();
+            let header_rect =
+                egui::Rect::from_min_size(header_origin, Vec2::new(header_width, 30.0));
             ui.painter().rect_filled(
                 header_rect,
                 palette.key_rounding + 4.0,
@@ -1298,26 +1298,23 @@ impl OrbitBoardApp {
             );
             // Live token strip: accent, semantic colors, surfaces + glow/focus rings.
             let tokens = self.config.theme.palette();
-            let (strip, _) = ui.allocate_exact_size(
-                Vec2::new(ui.available_width(), 30.0),
-                egui::Sense::hover(),
-            );
+            let strip_width = ui.available_width();
+            let (strip, _) =
+                ui.allocate_exact_size(Vec2::new(strip_width, 30.0), egui::Sense::hover());
             let painter = ui.painter();
             let cy = strip.center().y;
             let start = strip.left() + 12.0;
-            for (i, swatch) in [
+            let swatches = [
                 tokens.accent,
                 tokens.success,
                 tokens.danger,
                 tokens.key_bg,
                 tokens.surface_bg,
                 tokens.panel_bg,
-            ]
-            .into_iter()
-            .enumerate()
-            {
+            ];
+            for (i, swatch) in swatches.iter().enumerate() {
                 let center = egui::pos2(start + i as f32 * 22.0, cy);
-                painter.circle_filled(center, 7.0, swatch);
+                painter.circle_filled(center, 7.0, *swatch);
                 painter.circle_stroke(center, 7.0, Stroke::new(1.0_f32, tokens.border));
             }
             painter.circle_stroke(

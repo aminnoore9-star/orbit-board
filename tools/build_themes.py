@@ -195,9 +195,9 @@ def emit_rust(themes: list[dict], families: list[tuple]) -> str:
         dark = "true" if t["dark"] else "false"
         inline = " ".join(
             [
-                f"label: {json.dumps(t['label'])!s},",
+                f"label: {rust_str(t['label'])},",
                 f"family: ThemeFamily::{FAMILY_RUST[t['family']]},",
-                f"source: {json.dumps(t['source'])!s},",
+                f"source: {rust_str(t['source'])},",
                 f"dark: {dark},",
                 f"bg: {rust_color(rgba(t['bg'], t.get('bg_alpha', 255)))},",
                 f"surface: {rust_color(rgba(t['surface'], t.get('surface_alpha', 255)))},",
@@ -220,6 +220,17 @@ def emit_rust(themes: list[dict], families: list[tuple]) -> str:
     out.append("];")
     out.append("")
     return "\n".join(out) + "\n"
+
+
+def rust_str(value: str) -> str:
+    """Emit a Rust string literal.
+
+    `json.dumps` is *not* usable here: JSON escapes non-ASCII characters as
+    backslash-u sequences, and Rust rejects those inside string literals (it only
+    understands the brace form). So keep the raw UTF-8 bytes instead.
+    """
+    escaped = value.replace("\\", "\\\\").replace('"', '\\"')
+    return f'"{escaped}"'
 
 
 def camel(s: str) -> str:
@@ -483,6 +494,10 @@ def main() -> int:
         print(f"! families without themes: {sorted(set(FAMILY_IDS) - used)}", file=sys.stderr)
 
     rust = emit_rust(themes, [f for f in FAMILIES if f[0] in used])
+    # Rust string literals reject JSON-style escapes, so no backslash may survive.
+    if "\\" in rust:
+        print("✗ generated Rust contains a backslash escape", file=sys.stderr)
+        return 1
     html = emit_html(themes, [f for f in FAMILIES if f[0] in used])
 
     if "--check" in sys.argv:
