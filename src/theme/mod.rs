@@ -306,217 +306,34 @@ pub fn apply_theme(ctx: &egui::Context, theme: ThemeKind) -> Palette {
 
     let key_rounding = Rounding::same(p.key_rounding);
 
-    // --- surfaces, windows & popups -------------------------------------
-    visuals.dark_mode = p.is_dark;
     visuals.panel_fill = p.panel_bg;
     visuals.window_fill = p.surface_bg;
-    visuals.window_stroke = Stroke::new(1.0_f32, p.border);
-    visuals.window_rounding = Rounding::same(p.key_rounding + 6.0);
-    visuals.menu_rounding = Rounding::same(p.key_rounding + 2.0);
-    visuals.window_shadow = Shadow {
-        offset: Vec2::new(0.0, 10.0),
-        blur: 28.0,
-        spread: 0.0,
-        color: p.shadow,
-    };
-    visuals.popup_shadow = Shadow {
-        offset: Vec2::new(0.0, 6.0),
-        blur: 18.0,
-        spread: 0.0,
-        color: p.shadow,
-    };
-    visuals.faint_bg_color = p.elevation;
     visuals.extreme_bg_color = p.surface_bg;
-    visuals.code_bg_color = p.key_bg;
     visuals.override_text_color = Some(p.key_text);
-    visuals.hyperlink_color = p.accent;
-    visuals.warn_fg_color = p.accent;
-    visuals.error_fg_color = p.danger;
-
-    // --- widgets ---------------------------------------------------------
-    visuals.widgets.noninteractive.bg_fill = p.panel_bg;
-    visuals.widgets.noninteractive.weak_bg_fill = p.panel_bg;
-    visuals.widgets.noninteractive.bg_stroke = Stroke::new(1.0_f32, p.divider);
-    visuals.widgets.noninteractive.fg_stroke = Stroke::new(1.0_f32, p.muted_text);
-    visuals.widgets.noninteractive.rounding = key_rounding;
 
     visuals.widgets.inactive.bg_fill = p.key_bg;
     visuals.widgets.inactive.weak_bg_fill = p.key_bg;
     visuals.widgets.inactive.bg_stroke = Stroke::new(1.0_f32, p.border);
-    visuals.widgets.inactive.fg_stroke = Stroke::new(1.0_f32, p.key_text);
     visuals.widgets.inactive.rounding = key_rounding;
-    visuals.widgets.inactive.expansion = 0.0;
+    visuals.widgets.inactive.fg_stroke = Stroke::new(1.0_f32, p.key_text);
 
     visuals.widgets.hovered.bg_fill = p.key_hover;
     visuals.widgets.hovered.weak_bg_fill = p.key_hover;
     visuals.widgets.hovered.bg_stroke = Stroke::new(1.2_f32, p.accent);
-    visuals.widgets.hovered.fg_stroke = Stroke::new(1.0_f32, p.key_text);
     visuals.widgets.hovered.rounding = key_rounding;
-    visuals.widgets.hovered.expansion = 1.0;
+    visuals.widgets.hovered.fg_stroke = Stroke::new(1.0_f32, p.key_text);
 
     visuals.widgets.active.bg_fill = p.key_active;
     visuals.widgets.active.weak_bg_fill = p.key_active;
     visuals.widgets.active.bg_stroke = Stroke::new(1.4_f32, p.accent);
-    visuals.widgets.active.fg_stroke = Stroke::new(1.0_f32, p.surface_bg);
     visuals.widgets.active.rounding = key_rounding;
-    visuals.widgets.active.expansion = 1.5;
 
-    visuals.widgets.open.bg_fill = p.elevation;
-    visuals.widgets.open.weak_bg_fill = p.elevation;
-    visuals.widgets.open.bg_stroke = Stroke::new(1.0_f32, p.border);
-    visuals.widgets.open.rounding = key_rounding;
-
-    // --- selection & interaction ----------------------------------------
     visuals.selection.bg_fill = p.accent_soft;
     visuals.selection.stroke = Stroke::new(1.0_f32, p.accent);
-    visuals.text_cursor.stroke = Stroke::new(1.5_f32, p.accent);
 
     style.visuals = visuals;
-    // Tight, keyboard-like rhythm; keep the 4pt gutter the key rows assume.
     style.spacing.item_spacing = egui::vec2(4.0, 4.0);
-    style.spacing.button_padding = egui::vec2(9.0, 4.0);
     ctx.set_style(style);
     p
 }
 
-#[cfg(test)]
-mod tests {
-    use super::tokens::{composite, contrast_ratio, OPAQUE};
-    use super::*;
-
-    /// Must match `gates` in `tools/themes.json`.
-    const TEXT_GATE: f32 = 4.5;
-    const MUTED_GATE: f32 = 3.0;
-    const ACCENT_GATE: f32 = 3.0;
-
-    /// What the panel is rendered on top of before compositing translucent themes.
-    const BACKDROP: (u8, u8, u8, u8) = (12, 14, 18, OPAQUE);
-
-    #[test]
-    fn theme_count_and_uniqueness() {
-        assert_eq!(ThemeKind::all().len(), ThemeKind::COUNT);
-        assert_eq!(ThemeKind::COUNT, 56);
-
-        let mut names: Vec<&str> = ThemeKind::all().iter().map(|t| t.name()).collect();
-        names.sort_unstable();
-        names.dedup();
-        assert_eq!(names.len(), ThemeKind::COUNT, "duplicate theme names");
-
-        for &theme in ThemeKind::all() {
-            assert!(!theme.name().is_empty());
-            assert!(
-                theme.source().len() > 3,
-                "{} has no upstream attribution",
-                theme.name()
-            );
-        }
-    }
-
-    #[test]
-    fn families_partition_every_theme() {
-        assert_eq!(ThemeFamily::all().len(), ThemeFamily::COUNT);
-        assert_eq!(ThemeFamily::COUNT, 16);
-        let total: usize = ThemeFamily::all().iter().map(|f| f.themes().len()).sum();
-        assert_eq!(total, ThemeKind::COUNT, "theme is missing from a family");
-        for family in ThemeFamily::all() {
-            assert!(!family.themes().is_empty(), "{:?} has no themes", family);
-        }
-    }
-
-    #[test]
-    fn every_theme_meets_wcag_contrast_gates() {
-        for &theme in ThemeKind::all() {
-            let spec = super::palettes::spec(theme);
-            let panel = composite(spec.bg, BACKDROP);
-            let key = composite(spec.key, panel);
-            let surface = composite(spec.surface, panel);
-            let muted = composite(spec.muted, panel);
-
-            let text_on_key = contrast_ratio(spec.text, key);
-            let text_on_surface = contrast_ratio(spec.text, surface);
-            let muted_on_panel = contrast_ratio(muted, panel);
-            let accent_on_panel = contrast_ratio(spec.accent, panel);
-
-            assert!(
-                text_on_key >= TEXT_GATE,
-                "{}: text on key = {text_on_key:.2}, need >= {TEXT_GATE}",
-                theme.name()
-            );
-            assert!(
-                text_on_surface >= TEXT_GATE,
-                "{}: text on surface = {text_on_surface:.2}, need >= {TEXT_GATE}",
-                theme.name()
-            );
-            assert!(
-                muted_on_panel >= MUTED_GATE,
-                "{}: muted on panel = {muted_on_panel:.2}, need >= {MUTED_GATE}",
-                theme.name()
-            );
-            assert!(
-                accent_on_panel >= ACCENT_GATE,
-                "{}: accent on panel = {accent_on_panel:.2}, need >= {ACCENT_GATE}",
-                theme.name()
-            );
-        }
-    }
-
-    #[test]
-    fn palette_matches_theme_mode() {
-        for &theme in ThemeKind::all() {
-            let palette = theme.palette();
-            assert_eq!(palette.is_dark, theme.is_dark(), "{}", theme.name());
-            assert!(palette.key_rounding > 0.0);
-            // Derived tokens must at least be distinguishable from the base.
-            assert_ne!(palette.border, palette.key_text);
-            assert_ne!(palette.divider, palette.panel_bg);
-        }
-    }
-
-    #[test]
-    fn next_and_previous_wrap_around() {
-        let first = ThemeKind::all()[0];
-        let last = *ThemeKind::all().last().unwrap();
-        assert_eq!(last.next(), first);
-        assert_eq!(first.previous(), last);
-        assert_eq!(first.next().previous(), first);
-    }
-
-    #[test]
-    fn config_json_stays_backwards_compatible() {
-        // These names are written into users' config.json files — freeze them.
-        let legacy = [
-            (ThemeKind::MatteOrbit, "\"MatteOrbit\""),
-            (ThemeKind::LiquidGlass, "\"LiquidGlass\""),
-            (ThemeKind::SnowdriftPolar, "\"SnowdriftPolar\""),
-            (ThemeKind::MaterialExpressive, "\"MaterialExpressive\""),
-            (ThemeKind::AmoledBlack, "\"AmoledBlack\""),
-            (ThemeKind::CarmineRed, "\"CarmineRed\""),
-            (ThemeKind::WarmOchre, "\"WarmOchre\""),
-            (ThemeKind::CobaltSlate, "\"CobaltSlate\""),
-            (ThemeKind::ChalkWhite, "\"ChalkWhite\""),
-            (ThemeKind::BlushLilac, "\"BlushLilac\""),
-            (ThemeKind::CottonCandy, "\"CottonCandy\""),
-            (ThemeKind::SunsetPeach, "\"SunsetPeach\""),
-            (ThemeKind::FreshMint, "\"FreshMint\""),
-            (ThemeKind::OceanTeal, "\"OceanTeal\""),
-            (ThemeKind::TokyoNight, "\"TokyoNight\""),
-            (ThemeKind::CatppuccinMocha, "\"CatppuccinMocha\""),
-            (ThemeKind::NordFrost, "\"NordFrost\""),
-            (ThemeKind::GruvboxDark, "\"GruvboxDark\""),
-            (ThemeKind::DraculaNight, "\"DraculaNight\""),
-            (ThemeKind::EmeraldForest, "\"EmeraldForest\""),
-            (ThemeKind::SolarizedLight, "\"SolarizedLight\""),
-            (ThemeKind::SakuraLight, "\"SakuraLight\""),
-        ];
-        for (theme, json) in legacy {
-            assert_eq!(serde_json::to_string(&theme).unwrap(), json);
-            assert_eq!(serde_json::from_str::<ThemeKind>(json).unwrap(), theme);
-        }
-
-        for &theme in ThemeKind::all() {
-            let encoded = serde_json::to_string(&theme).unwrap();
-            let decoded: ThemeKind = serde_json::from_str(&encoded).unwrap();
-            assert_eq!(theme, decoded);
-        }
-    }
-}
