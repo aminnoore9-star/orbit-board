@@ -1,0 +1,137 @@
+name: Cross-Platform Release (Windows .exe, Linux .deb, macOS .dmg)
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ "v*" ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    name: Windows (.exe + Setup Installer)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Run tests
+        run: cargo test
+
+      - name: Build Windows release (.exe)
+        run: cargo build --release
+
+      - name: Embed Windows .ico logo into orbit-board.exe
+        shell: pwsh
+        run: |
+          $rceditUrl = "https://github.com/electron/rcedit/releases/download/v2.0.0/rcedit-x64.exe"
+          Invoke-WebRequest -Uri $rceditUrl -OutFile rcedit.exe
+          .\rcedit.exe target\release\orbit-board.exe --set-icon assets\orbit-board.ico --set-file-version "0.2.0.0" --set-product-version "0.2.0.0" --set-version-string "ProductName" "Orbit Board" --set-version-string "FileDescription" "Orbit Board — Privacy-First Cross-Platform Keyboard"
+          Copy-Item target\release\orbit-board.exe target\release\OrbitBoard-Portable-x64.exe
+
+      - name: Build Inno Setup installer (OrbitBoard-Setup.exe)
+        shell: pwsh
+        run: |
+          choco install innosetup -y --no-progress
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" packaging\windows-installer.iss
+
+      - name: Upload Windows .exe artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: orbit-board-windows
+          path: |
+            target/release/OrbitBoard-Portable-x64.exe
+            target/release/OrbitBoard-Setup.exe
+
+  build-linux:
+    name: Linux (.deb package + binary)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Install Linux dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libx11-dev libxcb1-dev libxkbcommon-dev libwayland-dev libgl1-mesa-dev pkg-config
+
+      - name: Run tests
+        run: cargo test
+
+      - name: Build Linux release
+        run: cargo build --release
+
+      - name: Package .deb
+        run: |
+          PKG=orbit-board_0.2.0_amd64
+          mkdir -p "$PKG/DEBIAN" "$PKG/usr/bin" "$PKG/usr/share/applications" "$PKG/usr/share/icons/hicolor/512x512/apps" "$PKG/usr/share/orbit-board/layouts"
+          cp target/release/orbit-board "$PKG/usr/bin/orbit-board"
+          chmod 755 "$PKG/usr/bin/orbit-board"
+          cp assets/orbit-board.png "$PKG/usr/share/icons/hicolor/512x512/apps/orbit-board.png"
+          cp layouts/* "$PKG/usr/share/orbit-board/layouts/" || true
+          cat > "$PKG/DEBIAN/control" <<EOF
+          Package: orbit-board
+          Version: 0.2.0
+          Section: utils
+          Priority: optional
+          Architecture: amd64
+          Maintainer: Orbit Board Contributors
+          Description: Privacy-first cross-platform keyboard with 21+ languages, 22 themes & voice model marketplace
+          EOF
+          cat > "$PKG/usr/share/applications/orbit-board.desktop" <<EOF
+          [Desktop Entry]
+          Name=Orbit Board
+          Comment=Privacy-first multilingual keyboard in Rust
+          Exec=/usr/bin/orbit-board
+          Icon=orbit-board
+          Terminal=false
+          Type=Application
+          Categories=Utility;TextTools;
+          EOF
+          dpkg-deb --build "$PKG"
+
+      - name: Upload Linux artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: orbit-board-linux
+          path: |
+            orbit-board_0.2.0_amd64.deb
+            target/release/orbit-board
+
+  build-macos:
+    name: macOS (.dmg)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Run tests
+        run: cargo test
+
+      - name: Build macOS release
+        run: cargo build --release
+
+      - name: Package .dmg
+        run: |
+          mkdir -p "OrbitBoard.app/Contents/MacOS" "OrbitBoard.app/Contents/Resources"
+          cp target/release/orbit-board "OrbitBoard.app/Contents/MacOS/OrbitBoard"
+          cp assets/orbit-board.png "OrbitBoard.app/Contents/Resources/orbit-board.png"
+          cat > "OrbitBoard.app/Contents/Info.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>CFBundleName</key><string>Orbit Board</string>
+            <key>CFBundleIdentifier</key><string>org.orbitboard.app</string>
+            <key>CFBundleVersion</key><string>0.2.0</string>
+            <key>CFBundleExecutable</key><string>OrbitBoard</string>
+            <key>CFBundlePackageType</key><string>APPL</string>
+          </dict></plist>
+          EOF
+          hdiutil create -volname "Orbit Board" -srcfolder OrbitBoard.app -ov -format UDZO OrbitBoard-0.2.0-macOS.dmg
+
+      - name: Upload macOS artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: orbit-board-macos
+          path: OrbitBoard-0.2.0-macOS.dmg
