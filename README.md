@@ -7,7 +7,10 @@
 ## ✨ মূল ফিচারসমূহ
 
 ### 🎨 থিম ও UI ডিজাইন
-- **৫টি লাইভ থিম:** Matte Orbit (Nothing OS), Liquid Glass, Snowdrift Polar, Material 3 Expressive, AMOLED Pure Black
+- **৫৬টি কিউরেটেড থিম · ১৬টি ফ্যামিলি:** Orbit Originals (Matte Orbit, Liquid Glass, Material 3 Expressive, AMOLED…), Pastel, **Catppuccin** (Mocha/Macchiato/Frappé/Latte), **Tokyo Night** (Night/Storm/Day), **Rosé Pine** (Main/Moon/Dawn), **Kanagawa** (Wave/Dragon/Lotus), **Nord**, **GitHub Primer**, **Dracula**, **Gruvbox**, **Everforest**, **Ayu**, **One Dark**, **Nightfox**, **Solarized** ও **Modern SaaS** (Palenight, Synthwave '84, Vesper, Poimandres, Horizon, Vercel Geist, Linear, Radix Slate)
+- **ডিজাইন-টোকেন আর্কিটেকচার:** প্রতিটি থিম শুধু ৮টি বেস কালার দেয়; বর্ডার, এলিভেশন, গ্লো, ফোকাস-রিং, শ্যাডো ও সেমান্টিক কালার স্বয়ংক্রিয়ভাবে derive হয় (`src/theme/tokens.rs`) — তাই ৫৬টি থিমই একই রকম সুসংগত আচরণ করে
+- **WCAG AA গেট:** প্রতিটি প্যালেটের টেক্সট কনট্রাস্ট (≥ 4.5:1) ও মিউটেড টেক্সট (≥ 3:1) `cargo test` এবং জেনারেটরে যাচাই হয় — পড়া যায় না এমন কোনো থিম শিপ হয় না
+- **লাইভ প্রিভিউ গ্যালারি:** `docs/themes.html` — ৫৬টি থিমের রিয়েল কী-বোর্ড প্রিভিউ (একই টোকেন থেকে জেনারেটেড)
 - **দ্বিভাষিক ইন্টারফেস:** English (`EN UI`) ও বাংলা (`বাংলা UI`) এক ক্লিকে পরিবর্তন
 - **Dynamic Key Ripple অ্যানিমেশন**, কাস্টমাইজেবল **Key Height রিসাইজ স্লাইডার**, **Localized Number Row**, এবং **Quick Edit (`Sel All / Copy / Cut / Paste / Undo / Redo / Aa Case / ← →`)** টুলবার
 - স্বয়ংক্রিয় OS Fallback Font লোডার (বাংলা, আরবি, দেবনাগরী, সিরিলিক, CJK ও ইমোজি)
@@ -60,12 +63,18 @@ sudo apt-get install -y libx11-dev libxcb1-dev libxkbcommon-dev libwayland-dev l
 ```text
 orbit-board/
 ├── Cargo.toml
-├── .github/workflows/build.yml   # Windows, Linux, macOS CI
+├── .github/workflows/build.yml   # Windows build + theme token gates
 ├── layouts/custom_example.json   # কাস্টম JSON লেআউট উদাহরণ
+├── tools/themes.json             # ৫৬ থিমের একক সোর্স (প্যালেট + attribution)
+├── tools/build_themes.py         # জেনারেটর + WCAG কনট্রাস্ট গেট
+├── docs/themes.html              # ৫৬ থিমের লাইভ প্রিভিউ গ্যালারি
 └── src/
     ├── main.rs          # অ্যাপ এন্ট্রি ও ফন্ট লোডার
     ├── app.rs           # মূল UI (সকল ট্যাব ও থিম)
-    ├── theme.rs         # ৫টি থিম ও প্যালেট
+    ├── theme/
+    │   ├── mod.rs       # ThemeKind (56), ThemeFamily (16), apply_theme()
+    │   ├── tokens.rs    # Spec → Palette ডিজাইন-টোকেন derivation + WCAG helpers
+    │   └── palettes.rs  # জেনারেটেড প্যালেট টেবিল (হাতে এডিট করবেন না)
     ├── i18n.rs          # English / বাংলা UI হেল্পার
     ├── layouts.rs       # ২১+ ভাষা ও Shift/Symbols লেয়ার
     ├── translit.rs      # Avro বাংলা ও Japanese Romaji ইঞ্জিন
@@ -77,6 +86,36 @@ orbit-board/
     ├── config.rs        # Local Backup & Restore
     └── typer.rs         # ক্রস-প্ল্যাটফর্ম enigo কী-ইনজেক্টর
 ```
+
+## 🎨 থিম কনট্রিবিউট করা
+
+সব থিমের একক সোর্স: `tools/themes.json`। নতুন থিম যোগ করতে —
+
+```bash
+# ১. tools/themes.json-এ একটি entry যোগ করুন (id, label, family, ৮টি hex, rounding, source)
+# ২. রিজেনারেট + ভ্যালিডেট (কনট্রাস্ট গেট ফেল করলে আউটপুট দেবে না)
+python3 tools/build_themes.py
+# ৩. ফলাফল যাচাই
+python3 tools/build_themes.py --check   # জেনারেটেড ফাইল আপ-টু-ডেট কিনা
+cargo test theme::                       # WCAG + serde back-compat টেস্ট
+```
+
+### CI-তে থিম গেট (ঐচ্ছিক)
+`.github/workflows/build.yml`-এ এই জবটি যোগ করলে প্রতিটি PR-এ ড্রিফট ও কনট্রাস্ট ফেল
+ধরা পড়বে (ওয়ার্কফ্লো ফাইল এডিট করতে GitHub `workflows` পারমিশন লাগে):
+
+```yaml
+  theme-tokens:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python3 tools/build_themes.py --check
+```
+
+`tools/build_themes.py` একই সাথে `src/theme/palettes.rs` ও `docs/themes.html` তৈরি করে,
+তাই ব্রাউজার প্রিভিউ এবং ডেস্কটপ অ্যাপের রঙ কখনো আলাদা হতে পারে না।
 
 ## লাইসেন্স
 Apache-2.0
