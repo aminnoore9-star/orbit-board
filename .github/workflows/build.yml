@@ -1,11 +1,9 @@
-name: Windows Release (.exe + Setup Installer)
+name: Windows Release (OrbitBoard-Setup.exe)
 
 on:
   push:
     branches: [ main ]
     tags: [ "v*" ]
-  pull_request:
-    branches: [ main ]
   workflow_dispatch:
 
 permissions:
@@ -13,7 +11,7 @@ permissions:
 
 jobs:
   build-windows:
-    name: Windows (.exe + Setup Installer)
+    name: Build & Publish OrbitBoard-Setup.exe
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -31,7 +29,6 @@ jobs:
           $rceditUrl = "https://github.com/electron/rcedit/releases/download/v2.0.0/rcedit-x64.exe"
           Invoke-WebRequest -Uri $rceditUrl -OutFile rcedit.exe
           .\rcedit.exe target\release\orbit-board.exe --set-icon assets\orbit-board.ico --set-file-version "0.2.0.0" --set-product-version "0.2.0.0" --set-version-string "ProductName" "Orbit Board" --set-version-string "FileDescription" "Orbit Board — Privacy-First Windows Keyboard"
-          Copy-Item target\release\orbit-board.exe target\release\OrbitBoard-Portable-x64.exe
 
       - name: Build Inno Setup installer (OrbitBoard-Setup.exe)
         shell: pwsh
@@ -39,10 +36,27 @@ jobs:
           choco install innosetup -y --no-progress
           & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" packaging\windows-installer.iss
 
-      - name: Upload Windows .exe artifacts
-        uses: actions/upload-artifact@v4
+      - name: Publish GitHub Release with OrbitBoard-Setup.exe
+        uses: softprops/action-gh-release@v2
         with:
-          name: orbit-board-windows
-          path: |
-            target/release/OrbitBoard-Portable-x64.exe
+          tag_name: v0.2.0
+          name: Orbit Board v0.2.0 (Windows Installer)
+          draft: false
+          prerelease: false
+          make_latest: "true"
+          body: |
+            ## 🪐 Orbit Board v0.2.0 — Windows Installer
+
+            **ডাউনলোড ও ইনস্টল:** নিচের **`OrbitBoard-Setup.exe`** ফাইলে ক্লিক করে ডাউনলোড করুন, তারপর ডাবল-ক্লিক করে ইনস্টল করুন।
+
+            ### ✨ ফিচারসমূহ
+            - **কাস্টম Orbit Board লোগো** (`.exe` আইকন, টাস্কবার ও ডেস্কটপ শর্টকাট)
+            - **২২টি থিম** (Matte Orbit Nothing OS, Liquid Glass, Snowdrift Polar, Material 3 Expressive, AMOLED Black ইত্যাদি)
+            - **২১+ ভাষা** (বাংলা **Avro Phonetic, Probhat, Jatiyo**, আরবি **RTL**, হিন্দি, উর্দু, জাপানিজ ইত্যাদি)
+            - **যেকোনো Windows সফটওয়্যারে টাইপিং** (`SendInput` — Chrome, Edge, Word, Notepad, WhatsApp, অনলাইন ও অফলাইন)
+            - **AI Writing Tools, Translate, ১০০-ক্লিপ Clipboard History, ও ASR Model Marketplace**
+            - **কোনো কালো কনসোল উইন্ডো ছাড়াই** স্মুথ ডেস্কটপ অ্যাপ
+
+            > Windows Defender প্রথমবার `Unknown publisher` দেখালে **More info → Run anyway** ক্লিক করুন।
+          files: |
             target/release/OrbitBoard-Setup.exe
