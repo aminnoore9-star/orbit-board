@@ -1,0 +1,1327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Orbit Board — Theme Gallery (56 themes)</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #08090b;
+    --panel: #101114;
+    --line: #23252b;
+    --text: #f4f5f7;
+    --muted: #9aa0ad;
+    --accent: #7aa2f7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 40px clamp(16px, 4vw, 56px) 80px;
+    background:
+      radial-gradient(900px 500px at 12% -10%, #1b2b4d55, transparent 60%),
+      radial-gradient(760px 420px at 92% 0%, #4b2a5555, transparent 62%),
+      var(--bg);
+    color: var(--text);
+    font: 15px/1.55 ui-sans-serif, -apple-system, "Segoe UI", Inter, Roboto, "Noto Sans Bengali", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  header.hero { max-width: 1180px; margin: 0 auto 28px; }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--muted); border: 1px solid var(--line); border-radius: 999px;
+    padding: 6px 12px; background: #ffffff08;
+  }
+  h1 { font-size: clamp(28px, 4vw, 44px); line-height: 1.1; margin: 18px 0 10px; letter-spacing: -.02em; }
+  h1 span { background: linear-gradient(92deg, #7aa2f7, #c4a7e7 45%, #a7c080); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lede { color: var(--muted); max-width: 76ch; margin: 0; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 26px auto 26px; max-width: 1180px; }
+  input[type=search] {
+    flex: 1 1 240px; min-width: 200px; padding: 10px 14px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit;
+  }
+  input[type=search]:focus { outline: 2px solid #7aa2f755; border-color: #7aa2f7; }
+  .pill {
+    padding: 8px 13px; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--panel); color: var(--muted); font: inherit; font-size: 13px; cursor: pointer;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .pill:hover { color: var(--text); border-color: #3a3d46; }
+  .pill.active { background: #7aa2f722; border-color: #7aa2f7aa; color: #cfe0ff; }
+  .grid {
+    display: grid; gap: 20px; max-width: 1180px; margin: 0 auto;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  }
+  .card {
+    background: linear-gradient(180deg, #ffffff0a, #ffffff03);
+    border: 1px solid var(--line); border-radius: 20px; padding: 16px;
+    transition: transform .16s ease, border-color .16s ease;
+  }
+  .card:hover { transform: translateY(-3px); border-color: #3a3d46; }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+  .card-head h3 { margin: 0; font-size: 15px; letter-spacing: -.01em; }
+  .card-head p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+  .badge { font-size: 10px; color: var(--muted); border: 1px solid var(--line); border-radius: 8px; padding: 3px 7px; white-space: nowrap; }
+  .board { padding: 10px; border: 1px solid #ffffff14; box-shadow: 0 14px 30px -18px #000; }
+  .topbar { display: flex; justify-content: space-between; font-size: 11px; padding: 6px 8px 10px; border-radius: 8px; margin-bottom: 8px; }
+  .krow { display: flex; gap: 5px; margin-bottom: 5px; }
+  .krow:last-child { margin-bottom: 0; }
+  .key {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    height: 30px; font-size: 12px; font-weight: 600; border-radius: 10px;
+  }
+  .key-mod { flex: 1.4; }
+  .key-space { flex: 4; }
+  .card-foot { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin-top: 12px; }
+  .chips { display: flex; gap: 4px; }
+  .chip { width: 14px; height: 14px; border-radius: 5px; border: 1px solid #ffffff22; }
+  .src { font-size: 10px; color: var(--muted); text-align: right; }
+  footer.note { max-width: 1180px; margin: 40px auto 0; color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); padding-top: 16px; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <span class="kicker">🪐 Orbit Board · design tokens v2</span>
+  <h1>Every theme. <span>56 palettes, 16 families.</span></h1>
+  <p class="lede">
+    Rendered straight from <code>tools/themes.json</code> — the exact same tokens the Rust
+    keyboard renders. Every palette is gated on WCAG contrast (text ≥ 4.5:1, muted ≥ 3:1)
+    by <code>cargo test</code> and by the generator, so nothing ships unreadable.
+  </p>
+</header>
+
+<div class="toolbar">
+  <input type="search" id="q" placeholder="Search themes… (try “mocha”, “light”, “kanagawa”)" aria-label="Search themes" />
+  <button class="pill active" data-family="all">All</button>
+  <button class="pill" data-family="orbit">🪐 Orbit Originals</button><button class="pill" data-family="pastel">🌸 Pastel & Material You</button><button class="pill" data-family="catppuccin">🐱 Catppuccin</button><button class="pill" data-family="tokyonight">🗼 Tokyo Night</button><button class="pill" data-family="rosepine">🌹 Rosé Pine</button><button class="pill" data-family="kanagawa">🌊 Kanagawa</button><button class="pill" data-family="nord">❄ Nord</button><button class="pill" data-family="github">🐙 GitHub Primer</button><button class="pill" data-family="dracula">🧛 Dracula</button><button class="pill" data-family="gruvbox">🟫 Gruvbox</button><button class="pill" data-family="everforest">🌲 Everforest</button><button class="pill" data-family="ayu">🖋 Ayu</button><button class="pill" data-family="onedark">🕶 One Dark</button><button class="pill" data-family="nightfox">🦊 Nightfox</button><button class="pill" data-family="solarized">☀ Solarized</button><button class="pill" data-family="modern">⚡ Modern SaaS</button>
+</div>
+
+<main class="grid" id="grid">
+
+      <article class="card" data-id="MatteOrbit" data-theme="matte orbit" data-family="orbit">
+        <header class="card-head">
+          <div>
+            <h3>Matte Orbit</h3>
+            <p>🪐 Orbit Originals · Dark</p>
+          </div>
+          <span class="badge">MatteOrbit</span>
+        </header>
+        <div class="board" style="background:#0f1013;border-radius:16px">
+          <div class="topbar" style="background:#271115">
+            <span style="color:#d71920">🪐 Orbit</span>
+            <span style="color:#969ba8">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#d71920"></span><span class="chip" style="background:#f4f5f8"></span><span class="chip" style="background:#969ba8"></span><span class="chip" style="background:#21242b"></span><span class="chip" style="background:#181a1f"></span><span class="chip" style="background:#0f1013"></span></div>
+          <span class="src">Orbit Board original (Nothing OS inspired)</span>
+        </footer>
+      </article>
+      <article class="card" data-id="LiquidGlass" data-theme="liquid glass" data-family="orbit">
+        <header class="card-head">
+          <div>
+            <h3>Liquid Glass</h3>
+            <p>🪐 Orbit Originals · Dark</p>
+          </div>
+          <span class="badge">LiquidGlass</span>
+        </header>
+        <div class="board" style="background:rgba(20,29,46,0.910);border-radius:20px">
+          <div class="topbar" style="background:rgba(31,49,71,0.910)">
+            <span style="color:#70c4ff">🪐 Orbit</span>
+            <span style="color:#b0cae6">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#70c4ff"></span><span class="chip" style="background:#f0f8ff"></span><span class="chip" style="background:#b0cae6"></span><span class="chip" style="background:rgba(255,255,255,0.125)"></span><span class="chip" style="background:rgba(255,255,255,0.078)"></span><span class="chip" style="background:rgba(20,29,46,0.910)"></span></div>
+          <span class="src">Orbit Board original (glassmorphism)</span>
+        </footer>
+      </article>
+      <article class="card" data-id="SnowdriftPolar" data-theme="snowdrift polar" data-family="orbit">
+        <header class="card-head">
+          <div>
+            <h3>Snowdrift Polar</h3>
+            <p>🪐 Orbit Originals · Light</p>
+          </div>
+          <span class="badge">SnowdriftPolar</span>
+        </header>
+        <div class="board" style="background:#ebf2fa;border-radius:18px">
+          <div class="topbar" style="background:#d3e3f5">
+            <span style="color:#2676d2">🪐 Orbit</span>
+            <span style="color:#546a82">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#2676d2"></span><span class="chip" style="background:#182434"></span><span class="chip" style="background:#546a82"></span><span class="chip" style="background:#fcfeff"></span><span class="chip" style="background:#dce8f5"></span><span class="chip" style="background:#ebf2fa"></span></div>
+          <span class="src">Orbit Board original</span>
+        </footer>
+      </article>
+      <article class="card" data-id="MaterialExpressive" data-theme="material 3 expressive" data-family="orbit">
+        <header class="card-head">
+          <div>
+            <h3>Material 3 Expressive</h3>
+            <p>🪐 Orbit Originals · Dark</p>
+          </div>
+          <span class="badge">MaterialExpressive</span>
+        </header>
+        <div class="board" style="background:#181620;border-radius:22px">
+          <div class="topbar" style="background:#2c273b">
+            <span style="color:#c0a6ff">🪐 Orbit</span>
+            <span style="color:#b6add0">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#c0a6ff"></span><span class="chip" style="background:#f5f0ff"></span><span class="chip" style="background:#b6add0"></span><span class="chip" style="background:#2f2b3e"></span><span class="chip" style="background:#242130"></span><span class="chip" style="background:#181620"></span></div>
+          <span class="src">Material 3 Expressive (Google)</span>
+        </footer>
+      </article>
+      <article class="card" data-id="AmoledBlack" data-theme="amoled black" data-family="orbit">
+        <header class="card-head">
+          <div>
+            <h3>AMOLED Black</h3>
+            <p>🪐 Orbit Originals · Dark</p>
+          </div>
+          <span class="badge">AmoledBlack</span>
+        </header>
+        <div class="board" style="background:#000000;border-radius:16px">
+          <div class="topbar" style="background:#001a13">
+            <span style="color:#00d6a0">🪐 Orbit</span>
+            <span style="color:#8e929c">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#00d6a0"></span><span class="chip" style="background:#ffffff"></span><span class="chip" style="background:#8e929c"></span><span class="chip" style="background:#121216"></span><span class="chip" style="background:#0a0a0c"></span><span class="chip" style="background:#000000"></span></div>
+          <span class="src">Orbit Board original (pure black)</span>
+        </footer>
+      </article>
+      <article class="card" data-id="CarmineRed" data-theme="carmine red" data-family="orbit">
+        <header class="card-head">
+          <div>
+            <h3>Carmine Red</h3>
+            <p>🪐 Orbit Originals · Dark</p>
+          </div>
+          <span class="badge">CarmineRed</span>
+        </header>
+        <div class="board" style="background:#140e0f;border-radius:16px">
+          <div class="topbar" style="background:#2d1112">
+            <span style="color:#e5252a">🪐 Orbit</span>
+            <span style="color:#ba9194">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#e5252a"></span><span class="chip" style="background:#faf0f0"></span><span class="chip" style="background:#ba9194"></span><span class="chip" style="background:#301a1d"></span><span class="chip" style="background:#221416"></span><span class="chip" style="background:#140e0f"></span></div>
+          <span class="src">Nothing OS (Bauhaus edition)</span>
+        </footer>
+      </article>
+      <article class="card" data-id="WarmOchre" data-theme="warm ochre" data-family="orbit">
+        <header class="card-head">
+          <div>
+            <h3>Warm Ochre</h3>
+            <p>🪐 Orbit Originals · Dark</p>
+          </div>
+          <span class="badge">WarmOchre</span>
+        </header>
+        <div class="board" style="background:#181510;border-radius:16px">
+          <div class="topbar" style="background:#302815">
+            <span style="color:#e2b438">🪐 Orbit</span>
+            <span style="color:#b8a886">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#e2b438"></span><span class="chip" style="background:#fcf6e8"></span><span class="chip" style="background:#b8a886"></span><span class="chip" style="background:#342d20"></span><span class="chip" style="background:#262118"></span><span class="chip" style="background:#181510"></span></div>
+          <span class="src">Nothing OS (Bauhaus edition)</span>
+        </footer>
+      </article>
+      <article class="card" data-id="CobaltSlate" data-theme="cobalt slate" data-family="orbit">
+        <header class="card-head">
+          <div>
+            <h3>Cobalt Slate</h3>
+            <p>🪐 Orbit Originals · Dark</p>
+          </div>
+          <span class="badge">CobaltSlate</span>
+        </header>
+        <div class="board" style="background:#0f141c;border-radius:17px">
+          <div class="topbar" style="background:#152132">
+            <span style="color:#4284d6">🪐 Orbit</span>
+            <span style="color:#8ea2be">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#4284d6"></span><span class="chip" style="background:#ebf2fc"></span><span class="chip" style="background:#8ea2be"></span><span class="chip" style="background:#212c3e"></span><span class="chip" style="background:#18202e"></span><span class="chip" style="background:#0f141c"></span></div>
+          <span class="src">Nothing OS (Bauhaus edition)</span>
+        </footer>
+      </article>
+      <article class="card" data-id="ChalkWhite" data-theme="chalk white" data-family="orbit">
+        <header class="card-head">
+          <div>
+            <h3>Chalk White</h3>
+            <p>🪐 Orbit Originals · Light</p>
+          </div>
+          <span class="badge">ChalkWhite</span>
+        </header>
+        <div class="board" style="background:#eae6e1;border-radius:16px">
+          <div class="topbar" style="background:#e8cdca">
+            <span style="color:#d71920">🪐 Orbit</span>
+            <span style="color:#6c665f">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#d71920"></span><span class="chip" style="background:#1c1a18"></span><span class="chip" style="background:#6c665f"></span><span class="chip" style="background:#f8f6f2"></span><span class="chip" style="background:#ded8d1"></span><span class="chip" style="background:#eae6e1"></span></div>
+          <span class="src">Nothing OS (Bauhaus edition)</span>
+        </footer>
+      </article>
+      <article class="card" data-id="EmeraldForest" data-theme="emerald forest" data-family="orbit">
+        <header class="card-head">
+          <div>
+            <h3>Emerald Forest</h3>
+            <p>🪐 Orbit Originals · Dark</p>
+          </div>
+          <span class="badge">EmeraldForest</span>
+        </header>
+        <div class="board" style="background:#0e1612;border-radius:17px">
+          <div class="topbar" style="background:#132d22">
+            <span style="color:#34d399">🪐 Orbit</span>
+            <span style="color:#8cb09e">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#34d399"></span><span class="chip" style="background:#eafaf2"></span><span class="chip" style="background:#8cb09e"></span><span class="chip" style="background:#1e2e26"></span><span class="chip" style="background:#16221c"></span><span class="chip" style="background:#0e1612"></span></div>
+          <span class="src">Orbit Board original</span>
+        </footer>
+      </article>
+      <article class="card" data-id="BlushLilac" data-theme="blush lilac" data-family="pastel">
+        <header class="card-head">
+          <div>
+            <h3>Blush Lilac</h3>
+            <p>🌸 Pastel & Material You · Light</p>
+          </div>
+          <span class="badge">BlushLilac</span>
+        </header>
+        <div class="board" style="background:#f3ebf8;border-radius:21px">
+          <div class="topbar" style="background:#e9daf3">
+            <span style="color:#9e5cd2">🪐 Orbit</span>
+            <span style="color:#7a608c">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#9e5cd2"></span><span class="chip" style="background:#301e3e"></span><span class="chip" style="background:#7a608c"></span><span class="chip" style="background:#fdf9ff"></span><span class="chip" style="background:#e8dcf2"></span><span class="chip" style="background:#f3ebf8"></span></div>
+          <span class="src">PixelBoard / Gboard Pro pastel</span>
+        </footer>
+      </article>
+      <article class="card" data-id="CottonCandy" data-theme="cotton candy" data-family="pastel">
+        <header class="card-head">
+          <div>
+            <h3>Cotton Candy</h3>
+            <p>🌸 Pastel & Material You · Light</p>
+          </div>
+          <span class="badge">CottonCandy</span>
+        </header>
+        <div class="board" style="background:#faedf5;border-radius:22px">
+          <div class="topbar" style="background:#f5daea">
+            <span style="color:#d1529b">🪐 Orbit</span>
+            <span style="color:#8a607a">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#d1529b"></span><span class="chip" style="background:#381e30"></span><span class="chip" style="background:#8a607a"></span><span class="chip" style="background:#fffafd"></span><span class="chip" style="background:#ece0f2"></span><span class="chip" style="background:#faedf5"></span></div>
+          <span class="src">PixelBoard / Gboard Pro pastel</span>
+        </footer>
+      </article>
+      <article class="card" data-id="SunsetPeach" data-theme="sunset peach" data-family="pastel">
+        <header class="card-head">
+          <div>
+            <h3>Sunset Peach</h3>
+            <p>🌸 Pastel & Material You · Light</p>
+          </div>
+          <span class="badge">SunsetPeach</span>
+        </header>
+        <div class="board" style="background:#fcf0e8;border-radius:20px">
+          <div class="topbar" style="background:#f8dfd2">
+            <span style="color:#d95f30">🪐 Orbit</span>
+            <span style="color:#8e6652">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#d95f30"></span><span class="chip" style="background:#3a2218"></span><span class="chip" style="background:#8e6652"></span><span class="chip" style="background:#fffaf6"></span><span class="chip" style="background:#f4e0d4"></span><span class="chip" style="background:#fcf0e8"></span></div>
+          <span class="src">PixelBoard / Gboard Pro pastel</span>
+        </footer>
+      </article>
+      <article class="card" data-id="FreshMint" data-theme="fresh mint" data-family="pastel">
+        <header class="card-head">
+          <div>
+            <h3>Fresh Mint</h3>
+            <p>🌸 Pastel & Material You · Light</p>
+          </div>
+          <span class="badge">FreshMint</span>
+        </header>
+        <div class="board" style="background:#e8f6f0;border-radius:20px">
+          <div class="topbar" style="background:#cfe9df">
+            <span style="color:#188a66">🪐 Orbit</span>
+            <span style="color:#527e6e">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#188a66"></span><span class="chip" style="background:#16342a"></span><span class="chip" style="background:#527e6e"></span><span class="chip" style="background:#f8fefb"></span><span class="chip" style="background:#d6eee4"></span><span class="chip" style="background:#e8f6f0"></span></div>
+          <span class="src">PixelBoard / Gboard Pro pastel</span>
+        </footer>
+      </article>
+      <article class="card" data-id="OceanTeal" data-theme="ocean teal" data-family="pastel">
+        <header class="card-head">
+          <div>
+            <h3>Ocean Teal</h3>
+            <p>🌸 Pastel & Material You · Dark</p>
+          </div>
+          <span class="badge">OceanTeal</span>
+        </header>
+        <div class="board" style="background:#0c181c;border-radius:18px">
+          <div class="topbar" style="background:#102d2f">
+            <span style="color:#2ac4be">🪐 Orbit</span>
+            <span style="color:#8ab8ba">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#2ac4be"></span><span class="chip" style="background:#e8fafa"></span><span class="chip" style="background:#8ab8ba"></span><span class="chip" style="background:#1a3038"></span><span class="chip" style="background:#12242a"></span><span class="chip" style="background:#0c181c"></span></div>
+          <span class="src">PixelBoard / Gboard Pro pastel</span>
+        </footer>
+      </article>
+      <article class="card" data-id="SakuraLight" data-theme="sakura light" data-family="pastel">
+        <header class="card-head">
+          <div>
+            <h3>Sakura Light</h3>
+            <p>🌸 Pastel & Material You · Light</p>
+          </div>
+          <span class="badge">SakuraLight</span>
+        </header>
+        <div class="board" style="background:#fef2f6;border-radius:21px">
+          <div class="topbar" style="background:#f8dde7">
+            <span style="color:#cf3f78">🪐 Orbit</span>
+            <span style="color:#946676">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#cf3f78"></span><span class="chip" style="background:#42202e"></span><span class="chip" style="background:#946676"></span><span class="chip" style="background:#fffcfd"></span><span class="chip" style="background:#f8e2ea"></span><span class="chip" style="background:#fef2f6"></span></div>
+          <span class="src">PixelBoard / Gboard Pro pastel</span>
+        </footer>
+      </article>
+      <article class="card" data-id="CatppuccinMocha" data-theme="catppuccin mocha" data-family="catppuccin">
+        <header class="card-head">
+          <div>
+            <h3>Catppuccin Mocha</h3>
+            <p>🐱 Catppuccin · Dark</p>
+          </div>
+          <span class="badge">CatppuccinMocha</span>
+        </header>
+        <div class="board" style="background:#1e1e2e;border-radius:18px">
+          <div class="topbar" style="background:#332e46">
+            <span style="color:#cba6f7">🪐 Orbit</span>
+            <span style="color:#a6adc8">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#cba6f7"></span><span class="chip" style="background:#cdd6f4"></span><span class="chip" style="background:#a6adc8"></span><span class="chip" style="background:#313244"></span><span class="chip" style="background:#181825"></span><span class="chip" style="background:#1e1e2e"></span></div>
+          <span class="src">github.com/catppuccin/palette</span>
+        </footer>
+      </article>
+      <article class="card" data-id="CatppuccinMacchiato" data-theme="catppuccin macchiato" data-family="catppuccin">
+        <header class="card-head">
+          <div>
+            <h3>Catppuccin Macchiato</h3>
+            <p>🐱 Catppuccin · Dark</p>
+          </div>
+          <span class="badge">CatppuccinMacchiato</span>
+        </header>
+        <div class="board" style="background:#24273a;border-radius:18px">
+          <div class="topbar" style="background:#373651">
+            <span style="color:#c6a0f6">🪐 Orbit</span>
+            <span style="color:#a5adcb">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#c6a0f6"></span><span class="chip" style="background:#cad3f5"></span><span class="chip" style="background:#a5adcb"></span><span class="chip" style="background:#363a4f"></span><span class="chip" style="background:#1e2030"></span><span class="chip" style="background:#24273a"></span></div>
+          <span class="src">github.com/catppuccin/palette</span>
+        </footer>
+      </article>
+      <article class="card" data-id="CatppuccinFrappe" data-theme="catppuccin frappé" data-family="catppuccin">
+        <header class="card-head">
+          <div>
+            <h3>Catppuccin Frappé</h3>
+            <p>🐱 Catppuccin · Dark</p>
+          </div>
+          <span class="badge">CatppuccinFrappe</span>
+        </header>
+        <div class="board" style="background:#303446;border-radius:18px">
+          <div class="topbar" style="background:#424159">
+            <span style="color:#ca9ee6">🪐 Orbit</span>
+            <span style="color:#a5adce">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#ca9ee6"></span><span class="chip" style="background:#c6d0f5"></span><span class="chip" style="background:#a5adce"></span><span class="chip" style="background:#414559"></span><span class="chip" style="background:#292c3c"></span><span class="chip" style="background:#303446"></span></div>
+          <span class="src">github.com/catppuccin/palette</span>
+        </footer>
+      </article>
+      <article class="card" data-id="CatppuccinLatte" data-theme="catppuccin latte" data-family="catppuccin">
+        <header class="card-head">
+          <div>
+            <h3>Catppuccin Latte</h3>
+            <p>🐱 Catppuccin · Light</p>
+          </div>
+          <span class="badge">CatppuccinLatte</span>
+        </header>
+        <div class="board" style="background:#eff1f5;border-radius:18px">
+          <div class="topbar" style="background:#e3dbf4">
+            <span style="color:#8839ef">🪐 Orbit</span>
+            <span style="color:#6c6f85">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#8839ef"></span><span class="chip" style="background:#4c4f69"></span><span class="chip" style="background:#6c6f85"></span><span class="chip" style="background:#ccd0da"></span><span class="chip" style="background:#e6e9ef"></span><span class="chip" style="background:#eff1f5"></span></div>
+          <span class="src">github.com/catppuccin/palette</span>
+        </footer>
+      </article>
+      <article class="card" data-id="TokyoNight" data-theme="tokyo night" data-family="tokyonight">
+        <header class="card-head">
+          <div>
+            <h3>Tokyo Night</h3>
+            <p>🗼 Tokyo Night · Dark</p>
+          </div>
+          <span class="badge">TokyoNight</span>
+        </header>
+        <div class="board" style="background:#1a1b26;border-radius:17px">
+          <div class="topbar" style="background:#262b3f">
+            <span style="color:#7aa2f7">🪐 Orbit</span>
+            <span style="color:#a9b1d6">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#7aa2f7"></span><span class="chip" style="background:#c0caf5"></span><span class="chip" style="background:#a9b1d6"></span><span class="chip" style="background:#292e42"></span><span class="chip" style="background:#16161e"></span><span class="chip" style="background:#1a1b26"></span></div>
+          <span class="src">github.com/folke/tokyonight.nvim</span>
+        </footer>
+      </article>
+      <article class="card" data-id="TokyoNightStorm" data-theme="tokyo night storm" data-family="tokyonight">
+        <header class="card-head">
+          <div>
+            <h3>Tokyo Night Storm</h3>
+            <p>🗼 Tokyo Night · Dark</p>
+          </div>
+          <span class="badge">TokyoNightStorm</span>
+        </header>
+        <div class="board" style="background:#24283b;border-radius:17px">
+          <div class="topbar" style="background:#2e3752">
+            <span style="color:#7aa2f7">🪐 Orbit</span>
+            <span style="color:#a9b1d6">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#7aa2f7"></span><span class="chip" style="background:#c0caf5"></span><span class="chip" style="background:#a9b1d6"></span><span class="chip" style="background:#292e42"></span><span class="chip" style="background:#1f2335"></span><span class="chip" style="background:#24283b"></span></div>
+          <span class="src">github.com/folke/tokyonight.nvim</span>
+        </footer>
+      </article>
+      <article class="card" data-id="TokyoNightDay" data-theme="tokyo night day" data-family="tokyonight">
+        <header class="card-head">
+          <div>
+            <h3>Tokyo Night Day</h3>
+            <p>🗼 Tokyo Night · Light</p>
+          </div>
+          <span class="badge">TokyoNightDay</span>
+        </header>
+        <div class="board" style="background:#e1e2e7;border-radius:17px">
+          <div class="topbar" style="background:#ccd6e7">
+            <span style="color:#2e7de9">🪐 Orbit</span>
+            <span style="color:#6172b0">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#2e7de9"></span><span class="chip" style="background:#3760bf"></span><span class="chip" style="background:#6172b0"></span><span class="chip" style="background:#e6e8f0"></span><span class="chip" style="background:#e0e3ee"></span><span class="chip" style="background:#e1e2e7"></span></div>
+          <span class="src">github.com/folke/tokyonight.nvim</span>
+        </footer>
+      </article>
+      <article class="card" data-id="RosePineMain" data-theme="rosé pine" data-family="rosepine">
+        <header class="card-head">
+          <div>
+            <h3>Rosé Pine</h3>
+            <p>🌹 Rosé Pine · Dark</p>
+          </div>
+          <span class="badge">RosePineMain</span>
+        </header>
+        <div class="board" style="background:#191724;border-radius:18px">
+          <div class="topbar" style="background:#2e283b">
+            <span style="color:#c4a7e7">🪐 Orbit</span>
+            <span style="color:#908caa">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#c4a7e7"></span><span class="chip" style="background:#e0def4"></span><span class="chip" style="background:#908caa"></span><span class="chip" style="background:#26233a"></span><span class="chip" style="background:#1f1d2e"></span><span class="chip" style="background:#191724"></span></div>
+          <span class="src">github.com/rose-pine/rose-pine-palette</span>
+        </footer>
+      </article>
+      <article class="card" data-id="RosePineMoon" data-theme="rosé pine moon" data-family="rosepine">
+        <header class="card-head">
+          <div>
+            <h3>Rosé Pine Moon</h3>
+            <p>🌹 Rosé Pine · Dark</p>
+          </div>
+          <span class="badge">RosePineMoon</span>
+        </header>
+        <div class="board" style="background:#232136;border-radius:18px">
+          <div class="topbar" style="background:#36314b">
+            <span style="color:#c4a7e7">🪐 Orbit</span>
+            <span style="color:#908caa">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#c4a7e7"></span><span class="chip" style="background:#e0def4"></span><span class="chip" style="background:#908caa"></span><span class="chip" style="background:#393552"></span><span class="chip" style="background:#2a273f"></span><span class="chip" style="background:#232136"></span></div>
+          <span class="src">github.com/rose-pine/rose-pine-palette</span>
+        </footer>
+      </article>
+      <article class="card" data-id="RosePineDawn" data-theme="rosé pine dawn" data-family="rosepine">
+        <header class="card-head">
+          <div>
+            <h3>Rosé Pine Dawn</h3>
+            <p>🌹 Rosé Pine · Light</p>
+          </div>
+          <span class="badge">RosePineDawn</span>
+        </header>
+        <div class="board" style="background:#faf4ed;border-radius:19px">
+          <div class="topbar" style="background:#ede5e5">
+            <span style="color:#907aa9">🪐 Orbit</span>
+            <span style="color:#797593">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#907aa9"></span><span class="chip" style="background:#575279"></span><span class="chip" style="background:#797593"></span><span class="chip" style="background:#f2e9e1"></span><span class="chip" style="background:#fffaf3"></span><span class="chip" style="background:#faf4ed"></span></div>
+          <span class="src">github.com/rose-pine/rose-pine-palette</span>
+        </footer>
+      </article>
+      <article class="card" data-id="KanagawaWave" data-theme="kanagawa wave" data-family="kanagawa">
+        <header class="card-head">
+          <div>
+            <h3>Kanagawa Wave</h3>
+            <p>🌊 Kanagawa · Dark</p>
+          </div>
+          <span class="badge">KanagawaWave</span>
+        </header>
+        <div class="board" style="background:#1f1f28;border-radius:17px">
+          <div class="topbar" style="background:#2d2b39">
+            <span style="color:#957fb8">🪐 Orbit</span>
+            <span style="color:#a6a69c">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#957fb8"></span><span class="chip" style="background:#dcd7ba"></span><span class="chip" style="background:#a6a69c"></span><span class="chip" style="background:#2a2a37"></span><span class="chip" style="background:#16161d"></span><span class="chip" style="background:#1f1f28"></span></div>
+          <span class="src">github.com/rebelot/kanagawa.nvim</span>
+        </footer>
+      </article>
+      <article class="card" data-id="KanagawaDragon" data-theme="kanagawa dragon" data-family="kanagawa">
+        <header class="card-head">
+          <div>
+            <h3>Kanagawa Dragon</h3>
+            <p>🌊 Kanagawa · Dark</p>
+          </div>
+          <span class="badge">KanagawaDragon</span>
+        </header>
+        <div class="board" style="background:#181616;border-radius:17px">
+          <div class="topbar" style="background:#262728">
+            <span style="color:#8ba4b0">🪐 Orbit</span>
+            <span style="color:#a6a69c">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#8ba4b0"></span><span class="chip" style="background:#c5c9c5"></span><span class="chip" style="background:#a6a69c"></span><span class="chip" style="background:#282727"></span><span class="chip" style="background:#12120f"></span><span class="chip" style="background:#181616"></span></div>
+          <span class="src">github.com/rebelot/kanagawa.nvim</span>
+        </footer>
+      </article>
+      <article class="card" data-id="KanagawaLotus" data-theme="kanagawa lotus" data-family="kanagawa">
+        <header class="card-head">
+          <div>
+            <h3>Kanagawa Lotus</h3>
+            <p>🌊 Kanagawa · Light</p>
+          </div>
+          <span class="badge">KanagawaLotus</span>
+        </header>
+        <div class="board" style="background:#f2ecbc;border-radius:18px">
+          <div class="topbar" style="background:#dedcb8">
+            <span style="color:#4d699b">🪐 Orbit</span>
+            <span style="color:#716e61">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#4d699b"></span><span class="chip" style="background:#545464"></span><span class="chip" style="background:#716e61"></span><span class="chip" style="background:#dcd5ac"></span><span class="chip" style="background:#e5ddb0"></span><span class="chip" style="background:#f2ecbc"></span></div>
+          <span class="src">github.com/rebelot/kanagawa.nvim</span>
+        </footer>
+      </article>
+      <article class="card" data-id="NordFrost" data-theme="nord frost" data-family="nord">
+        <header class="card-head">
+          <div>
+            <h3>Nord Frost</h3>
+            <p>❄ Nord · Dark</p>
+          </div>
+          <span class="badge">NordFrost</span>
+        </header>
+        <div class="board" style="background:#2e3440;border-radius:16px">
+          <div class="topbar" style="background:#394551">
+            <span style="color:#88c0d0">🪐 Orbit</span>
+            <span style="color:#d8dee9">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#88c0d0"></span><span class="chip" style="background:#eceff4"></span><span class="chip" style="background:#d8dee9"></span><span class="chip" style="background:#434c5e"></span><span class="chip" style="background:#3b4252"></span><span class="chip" style="background:#2e3440"></span></div>
+          <span class="src">github.com/nordtheme/nord</span>
+        </footer>
+      </article>
+      <article class="card" data-id="NordLight" data-theme="nord light" data-family="nord">
+        <header class="card-head">
+          <div>
+            <h3>Nord Light</h3>
+            <p>❄ Nord · Light</p>
+          </div>
+          <span class="badge">NordLight</span>
+        </header>
+        <div class="board" style="background:#eceff4;border-radius:16px">
+          <div class="topbar" style="background:#dbe2eb">
+            <span style="color:#5e81ac">🪐 Orbit</span>
+            <span style="color:#4c566a">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#5e81ac"></span><span class="chip" style="background:#2e3440"></span><span class="chip" style="background:#4c566a"></span><span class="chip" style="background:#d8dee9"></span><span class="chip" style="background:#e5e9f0"></span><span class="chip" style="background:#eceff4"></span></div>
+          <span class="src">github.com/nordtheme/nord</span>
+        </footer>
+      </article>
+      <article class="card" data-id="GitHubDark" data-theme="github dark" data-family="github">
+        <header class="card-head">
+          <div>
+            <h3>GitHub Dark</h3>
+            <p>🐙 GitHub Primer · Dark</p>
+          </div>
+          <span class="badge">GitHubDark</span>
+        </header>
+        <div class="board" style="background:#0d1117;border-radius:16px">
+          <div class="topbar" style="background:#162333">
+            <span style="color:#58a6ff">🪐 Orbit</span>
+            <span style="color:#8b949e">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#58a6ff"></span><span class="chip" style="background:#e6edf3"></span><span class="chip" style="background:#8b949e"></span><span class="chip" style="background:#161b22"></span><span class="chip" style="background:#010409"></span><span class="chip" style="background:#0d1117"></span></div>
+          <span class="src">github.com/primer/github-vscode-theme</span>
+        </footer>
+      </article>
+      <article class="card" data-id="GitHubLight" data-theme="github light" data-family="github">
+        <header class="card-head">
+          <div>
+            <h3>GitHub Light</h3>
+            <p>🐙 GitHub Primer · Light</p>
+          </div>
+          <span class="badge">GitHubLight</span>
+        </header>
+        <div class="board" style="background:#ffffff;border-radius:16px">
+          <div class="topbar" style="background:#e1edfb">
+            <span style="color:#0969da">🪐 Orbit</span>
+            <span style="color:#59636e">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#0969da"></span><span class="chip" style="background:#1f2328"></span><span class="chip" style="background:#59636e"></span><span class="chip" style="background:#eaeef2"></span><span class="chip" style="background:#f6f8fa"></span><span class="chip" style="background:#ffffff"></span></div>
+          <span class="src">github.com/primer/github-vscode-theme</span>
+        </footer>
+      </article>
+      <article class="card" data-id="DraculaNight" data-theme="dracula night" data-family="dracula">
+        <header class="card-head">
+          <div>
+            <h3>Dracula Night</h3>
+            <p>🧛 Dracula · Dark</p>
+          </div>
+          <span class="badge">DraculaNight</span>
+        </header>
+        <div class="board" style="background:#282a36;border-radius:18px">
+          <div class="topbar" style="background:#3a374d">
+            <span style="color:#bd93f9">🪐 Orbit</span>
+            <span style="color:#9aa4d2">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#bd93f9"></span><span class="chip" style="background:#f8f8f2"></span><span class="chip" style="background:#9aa4d2"></span><span class="chip" style="background:#343746"></span><span class="chip" style="background:#21222c"></span><span class="chip" style="background:#282a36"></span></div>
+          <span class="src">github.com/dracula/dracula-theme</span>
+        </footer>
+      </article>
+      <article class="card" data-id="DraculaAlucard" data-theme="dracula alucard" data-family="dracula">
+        <header class="card-head">
+          <div>
+            <h3>Dracula Alucard</h3>
+            <p>🧛 Dracula · Light</p>
+          </div>
+          <span class="badge">DraculaAlucard</span>
+        </header>
+        <div class="board" style="background:#fffbeb;border-radius:18px">
+          <div class="topbar" style="background:#ece6e7">
+            <span style="color:#644ac9">🪐 Orbit</span>
+            <span style="color:#6c664b">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#644ac9"></span><span class="chip" style="background:#1f1f1f"></span><span class="chip" style="background:#6c664b"></span><span class="chip" style="background:#eae4d3"></span><span class="chip" style="background:#f4efe0"></span><span class="chip" style="background:#fffbeb"></span></div>
+          <span class="src">github.com/dracula/dracula-theme (light)</span>
+        </footer>
+      </article>
+      <article class="card" data-id="GruvboxDark" data-theme="gruvbox dark" data-family="gruvbox">
+        <header class="card-head">
+          <div>
+            <h3>Gruvbox Dark</h3>
+            <p>🟫 Gruvbox · Dark</p>
+          </div>
+          <span class="badge">GruvboxDark</span>
+        </header>
+        <div class="board" style="background:#282828;border-radius:15px">
+          <div class="topbar" style="background:#413a29">
+            <span style="color:#fabd2f">🪐 Orbit</span>
+            <span style="color:#bdae93">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#fabd2f"></span><span class="chip" style="background:#ebdbb2"></span><span class="chip" style="background:#bdae93"></span><span class="chip" style="background:#3c3836"></span><span class="chip" style="background:#1d2021"></span><span class="chip" style="background:#282828"></span></div>
+          <span class="src">github.com/morhetz/gruvbox</span>
+        </footer>
+      </article>
+      <article class="card" data-id="GruvboxLight" data-theme="gruvbox light" data-family="gruvbox">
+        <header class="card-head">
+          <div>
+            <h3>Gruvbox Light</h3>
+            <p>🟫 Gruvbox · Light</p>
+          </div>
+          <span class="badge">GruvboxLight</span>
+        </header>
+        <div class="board" style="background:#fbf1c7;border-radius:15px">
+          <div class="topbar" style="background:#f2dbaf">
+            <span style="color:#af3a03">🪐 Orbit</span>
+            <span style="color:#7c6f64">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#af3a03"></span><span class="chip" style="background:#3c3836"></span><span class="chip" style="background:#7c6f64"></span><span class="chip" style="background:#ebdbb2"></span><span class="chip" style="background:#f2e5bc"></span><span class="chip" style="background:#fbf1c7"></span></div>
+          <span class="src">github.com/morhetz/gruvbox</span>
+        </footer>
+      </article>
+      <article class="card" data-id="EverforestDark" data-theme="everforest dark" data-family="everforest">
+        <header class="card-head">
+          <div>
+            <h3>Everforest Dark</h3>
+            <p>🌲 Everforest · Dark</p>
+          </div>
+          <span class="badge">EverforestDark</span>
+        </header>
+        <div class="board" style="background:#2d353b;border-radius:17px">
+          <div class="topbar" style="background:#3c4643">
+            <span style="color:#a7c080">🪐 Orbit</span>
+            <span style="color:#9da9a0">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#a7c080"></span><span class="chip" style="background:#d3c6aa"></span><span class="chip" style="background:#9da9a0"></span><span class="chip" style="background:#343f44"></span><span class="chip" style="background:#232a2e"></span><span class="chip" style="background:#2d353b"></span></div>
+          <span class="src">github.com/sainnhe/everforest</span>
+        </footer>
+      </article>
+      <article class="card" data-id="EverforestLight" data-theme="everforest light" data-family="everforest">
+        <header class="card-head">
+          <div>
+            <h3>Everforest Light</h3>
+            <p>🌲 Everforest · Light</p>
+          </div>
+          <span class="badge">EverforestLight</span>
+        </header>
+        <div class="board" style="background:#fdf6e3;border-radius:17px">
+          <div class="topbar" style="background:#ece8c8">
+            <span style="color:#6f7f00">🪐 Orbit</span>
+            <span style="color:#829181">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#6f7f00"></span><span class="chip" style="background:#5c6a72"></span><span class="chip" style="background:#829181"></span><span class="chip" style="background:#efebd4"></span><span class="chip" style="background:#f4f0d9"></span><span class="chip" style="background:#fdf6e3"></span></div>
+          <span class="src">github.com/sainnhe/everforest</span>
+        </footer>
+      </article>
+      <article class="card" data-id="AyuMirage" data-theme="ayu mirage" data-family="ayu">
+        <header class="card-head">
+          <div>
+            <h3>Ayu Mirage</h3>
+            <p>🖋 Ayu · Dark</p>
+          </div>
+          <span class="badge">AyuMirage</span>
+        </header>
+        <div class="board" style="background:#1f2430;border-radius:18px">
+          <div class="topbar" style="background:#3a3836">
+            <span style="color:#ffcc66">🪐 Orbit</span>
+            <span style="color:#8a94a7">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#ffcc66"></span><span class="chip" style="background:#cbccc6"></span><span class="chip" style="background:#8a94a7"></span><span class="chip" style="background:#242936"></span><span class="chip" style="background:#1a1f29"></span><span class="chip" style="background:#1f2430"></span></div>
+          <span class="src">github.com/ayu-theme/ayu-colors</span>
+        </footer>
+      </article>
+      <article class="card" data-id="AyuLight" data-theme="ayu light" data-family="ayu">
+        <header class="card-head">
+          <div>
+            <h3>Ayu Light</h3>
+            <p>🖋 Ayu · Light</p>
+          </div>
+          <span class="badge">AyuLight</span>
+        </header>
+        <div class="board" style="background:#fafafa;border-radius:18px">
+          <div class="topbar" style="background:#f5e8dc">
+            <span style="color:#d16000">🪐 Orbit</span>
+            <span style="color:#8a9199">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#d16000"></span><span class="chip" style="background:#5c6166"></span><span class="chip" style="background:#8a9199"></span><span class="chip" style="background:#e9ebec"></span><span class="chip" style="background:#f3f4f5"></span><span class="chip" style="background:#fafafa"></span></div>
+          <span class="src">github.com/ayu-theme/ayu-colors</span>
+        </footer>
+      </article>
+      <article class="card" data-id="OneDarkPro" data-theme="one dark pro" data-family="onedark">
+        <header class="card-head">
+          <div>
+            <h3>One Dark Pro</h3>
+            <p>🕶 One Dark · Dark</p>
+          </div>
+          <span class="badge">OneDarkPro</span>
+        </header>
+        <div class="board" style="background:#282c34;border-radius:16px">
+          <div class="topbar" style="background:#2f3c4a">
+            <span style="color:#61afef">🪐 Orbit</span>
+            <span style="color:#8f97a6">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#61afef"></span><span class="chip" style="background:#d7dae0"></span><span class="chip" style="background:#8f97a6"></span><span class="chip" style="background:#31353f"></span><span class="chip" style="background:#21252b"></span><span class="chip" style="background:#282c34"></span></div>
+          <span class="src">github.com/navarasu/onedark.nvim</span>
+        </footer>
+      </article>
+      <article class="card" data-id="OneLight" data-theme="one light" data-family="onedark">
+        <header class="card-head">
+          <div>
+            <h3>One Light</h3>
+            <p>🕶 One Dark · Light</p>
+          </div>
+          <span class="badge">OneLight</span>
+        </header>
+        <div class="board" style="background:#fafafa;border-radius:16px">
+          <div class="topbar" style="background:#e4eaf9">
+            <span style="color:#4078f2">🪐 Orbit</span>
+            <span style="color:#696c77">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#4078f2"></span><span class="chip" style="background:#383a42"></span><span class="chip" style="background:#696c77"></span><span class="chip" style="background:#e5e5e6"></span><span class="chip" style="background:#f0f0f1"></span><span class="chip" style="background:#fafafa"></span></div>
+          <span class="src">github.com/navarasu/onedark.nvim</span>
+        </footer>
+      </article>
+      <article class="card" data-id="Nightfox" data-theme="nightfox" data-family="nightfox">
+        <header class="card-head">
+          <div>
+            <h3>Nightfox</h3>
+            <p>🦊 Nightfox · Dark</p>
+          </div>
+          <span class="badge">Nightfox</span>
+        </header>
+        <div class="board" style="background:#192330;border-radius:17px">
+          <div class="topbar" style="background:#243244">
+            <span style="color:#719cd6">🪐 Orbit</span>
+            <span style="color:#8a97a8">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#719cd6"></span><span class="chip" style="background:#cdcecf"></span><span class="chip" style="background:#8a97a8"></span><span class="chip" style="background:#212e3f"></span><span class="chip" style="background:#131a24"></span><span class="chip" style="background:#192330"></span></div>
+          <span class="src">github.com/EdenEast/nightfox.nvim</span>
+        </footer>
+      </article>
+      <article class="card" data-id="Nordfox" data-theme="nordfox" data-family="nightfox">
+        <header class="card-head">
+          <div>
+            <h3>Nordfox</h3>
+            <p>🦊 Nightfox · Dark</p>
+          </div>
+          <span class="badge">Nordfox</span>
+        </header>
+        <div class="board" style="background:#2e3440;border-radius:17px">
+          <div class="topbar" style="background:#38414f">
+            <span style="color:#81a1c1">🪐 Orbit</span>
+            <span style="color:#a3adbe">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#81a1c1"></span><span class="chip" style="background:#cdcecf"></span><span class="chip" style="background:#a3adbe"></span><span class="chip" style="background:#39404f"></span><span class="chip" style="background:#232831"></span><span class="chip" style="background:#2e3440"></span></div>
+          <span class="src">github.com/EdenEast/nightfox.nvim</span>
+        </footer>
+      </article>
+      <article class="card" data-id="Dayfox" data-theme="dayfox" data-family="nightfox">
+        <header class="card-head">
+          <div>
+            <h3>Dayfox</h3>
+            <p>🦊 Nightfox · Light</p>
+          </div>
+          <span class="badge">Dayfox</span>
+        </header>
+        <div class="board" style="background:#f6f2ee;border-radius:17px">
+          <div class="topbar" style="background:#dddee6">
+            <span style="color:#2848a9">🪐 Orbit</span>
+            <span style="color:#6f6478">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#2848a9"></span><span class="chip" style="background:#3d2b5a"></span><span class="chip" style="background:#6f6478"></span><span class="chip" style="background:#fdfbf9"></span><span class="chip" style="background:#efe9e4"></span><span class="chip" style="background:#f6f2ee"></span></div>
+          <span class="src">github.com/EdenEast/nightfox.nvim</span>
+        </footer>
+      </article>
+      <article class="card" data-id="SolarizedLight" data-theme="solarized light" data-family="solarized">
+        <header class="card-head">
+          <div>
+            <h3>Solarized Light</h3>
+            <p>☀ Solarized · Light</p>
+          </div>
+          <span class="badge">SolarizedLight</span>
+        </header>
+        <div class="board" style="background:#fdf6e3;border-radius:16px">
+          <div class="topbar" style="background:#e2e6dc">
+            <span style="color:#1f6fa8">🪐 Orbit</span>
+            <span style="color:#5f7373">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#1f6fa8"></span><span class="chip" style="background:#073642"></span><span class="chip" style="background:#5f7373"></span><span class="chip" style="background:#fffbee"></span><span class="chip" style="background:#eee8d5"></span><span class="chip" style="background:#fdf6e3"></span></div>
+          <span class="src">ethanschoonover.com/solarized</span>
+        </footer>
+      </article>
+      <article class="card" data-id="SolarizedDark" data-theme="solarized dark" data-family="solarized">
+        <header class="card-head">
+          <div>
+            <h3>Solarized Dark</h3>
+            <p>☀ Solarized · Dark</p>
+          </div>
+          <span class="badge">SolarizedDark</span>
+        </header>
+        <div class="board" style="background:#002b36;border-radius:16px">
+          <div class="topbar" style="background:#053942">
+            <span style="color:#2aa198">🪐 Orbit</span>
+            <span style="color:#93a1a1">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#2aa198"></span><span class="chip" style="background:#e4ece9"></span><span class="chip" style="background:#93a1a1"></span><span class="chip" style="background:#0d4453"></span><span class="chip" style="background:#073642"></span><span class="chip" style="background:#002b36"></span></div>
+          <span class="src">ethanschoonover.com/solarized</span>
+        </footer>
+      </article>
+      <article class="card" data-id="MaterialPalenight" data-theme="material palenight" data-family="modern">
+        <header class="card-head">
+          <div>
+            <h3>Material Palenight</h3>
+            <p>⚡ Modern SaaS · Dark</p>
+          </div>
+          <span class="badge">MaterialPalenight</span>
+        </header>
+        <div class="board" style="background:#292d3e;border-radius:18px">
+          <div class="topbar" style="background:#3c3953">
+            <span style="color:#c792ea">🪐 Orbit</span>
+            <span style="color:#9ba2c6">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#c792ea"></span><span class="chip" style="background:#d3d7ea"></span><span class="chip" style="background:#9ba2c6"></span><span class="chip" style="background:#333747"></span><span class="chip" style="background:#1b1e2b"></span><span class="chip" style="background:#292d3e"></span></div>
+          <span class="src">github.com/drewtempelmeyer/palenight.vim</span>
+        </footer>
+      </article>
+      <article class="card" data-id="Synthwave84" data-theme="synthwave '84" data-family="modern">
+        <header class="card-head">
+          <div>
+            <h3>Synthwave '84</h3>
+            <p>⚡ Modern SaaS · Dark</p>
+          </div>
+          <span class="badge">Synthwave84</span>
+        </header>
+        <div class="board" style="background:#262335;border-radius:18px">
+          <div class="topbar" style="background:#402e49">
+            <span style="color:#ff7edb">🪐 Orbit</span>
+            <span style="color:#a9b0dd">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#ff7edb"></span><span class="chip" style="background:#ffffff"></span><span class="chip" style="background:#a9b0dd"></span><span class="chip" style="background:#34294f"></span><span class="chip" style="background:#1e1b2c"></span><span class="chip" style="background:#262335"></span></div>
+          <span class="src">github.com/robb0wen/synthwave-vscode</span>
+        </footer>
+      </article>
+      <article class="card" data-id="Vesper" data-theme="vesper" data-family="modern">
+        <header class="card-head">
+          <div>
+            <h3>Vesper</h3>
+            <p>⚡ Modern SaaS · Dark</p>
+          </div>
+          <span class="badge">Vesper</span>
+        </header>
+        <div class="board" style="background:#101010;border-radius:18px">
+          <div class="topbar" style="background:#2d2620">
+            <span style="color:#ffc799">🪐 Orbit</span>
+            <span style="color:#a0a0a0">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#ffc799"></span><span class="chip" style="background:#ffffff"></span><span class="chip" style="background:#a0a0a0"></span><span class="chip" style="background:#1a1a1a"></span><span class="chip" style="background:#0a0a0a"></span><span class="chip" style="background:#101010"></span></div>
+          <span class="src">github.com/raunofreiberg/vesper</span>
+        </footer>
+      </article>
+      <article class="card" data-id="Poimandres" data-theme="poimandres" data-family="modern">
+        <header class="card-head">
+          <div>
+            <h3>Poimandres</h3>
+            <p>⚡ Modern SaaS · Dark</p>
+          </div>
+          <span class="badge">Poimandres</span>
+        </header>
+        <div class="board" style="background:#1b1e28;border-radius:18px">
+          <div class="topbar" style="background:#23363b">
+            <span style="color:#5de4c7">🪐 Orbit</span>
+            <span style="color:#8c96b8">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#5de4c7"></span><span class="chip" style="background:#d6dfef"></span><span class="chip" style="background:#8c96b8"></span><span class="chip" style="background:#252b37"></span><span class="chip" style="background:#16181f"></span><span class="chip" style="background:#1b1e28"></span></div>
+          <span class="src">github.com/drcmda/poimandres-theme</span>
+        </footer>
+      </article>
+      <article class="card" data-id="Horizon" data-theme="horizon" data-family="modern">
+        <header class="card-head">
+          <div>
+            <h3>Horizon</h3>
+            <p>⚡ Modern SaaS · Dark</p>
+          </div>
+          <span class="badge">Horizon</span>
+        </header>
+        <div class="board" style="background:#1c1e26;border-radius:18px">
+          <div class="topbar" style="background:#352530">
+            <span style="color:#e95678">🪐 Orbit</span>
+            <span style="color:#9598b8">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#e95678"></span><span class="chip" style="background:#d5d8da"></span><span class="chip" style="background:#9598b8"></span><span class="chip" style="background:#232530"></span><span class="chip" style="background:#16161c"></span><span class="chip" style="background:#1c1e26"></span></div>
+          <span class="src">github.com/jolaleye/horizon-theme-vscode</span>
+        </footer>
+      </article>
+      <article class="card" data-id="GeistDark" data-theme="vercel geist" data-family="modern">
+        <header class="card-head">
+          <div>
+            <h3>Vercel Geist</h3>
+            <p>⚡ Modern SaaS · Dark</p>
+          </div>
+          <span class="badge">GeistDark</span>
+        </header>
+        <div class="board" style="background:#0a0a0a;border-radius:16px">
+          <div class="topbar" style="background:#091626">
+            <span style="color:#0072f5">🪐 Orbit</span>
+            <span style="color:#a1a1a1">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#0072f5"></span><span class="chip" style="background:#ededed"></span><span class="chip" style="background:#a1a1a1"></span><span class="chip" style="background:#171717"></span><span class="chip" style="background:#000000"></span><span class="chip" style="background:#0a0a0a"></span></div>
+          <span class="src">vercel.com/geist</span>
+        </footer>
+      </article>
+      <article class="card" data-id="LinearDark" data-theme="linear" data-family="modern">
+        <header class="card-head">
+          <div>
+            <h3>Linear</h3>
+            <p>⚡ Modern SaaS · Dark</p>
+          </div>
+          <span class="badge">LinearDark</span>
+        </header>
+        <div class="board" style="background:#08090a;border-radius:17px">
+          <div class="topbar" style="background:#161827">
+            <span style="color:#7c83ff">🪐 Orbit</span>
+            <span style="color:#9a9ea6">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#7c83ff"></span><span class="chip" style="background:#f7f8f8"></span><span class="chip" style="background:#9a9ea6"></span><span class="chip" style="background:#191a1b"></span><span class="chip" style="background:#0f1011"></span><span class="chip" style="background:#08090a"></span></div>
+          <span class="src">linear.app design system</span>
+        </footer>
+      </article>
+      <article class="card" data-id="RadixDark" data-theme="radix slate" data-family="modern">
+        <header class="card-head">
+          <div>
+            <h3>Radix Slate</h3>
+            <p>⚡ Modern SaaS · Dark</p>
+          </div>
+          <span class="badge">RadixDark</span>
+        </header>
+        <div class="board" style="background:#111113;border-radius:17px">
+          <div class="topbar" style="background:#1c192a">
+            <span style="color:#6e56cf">🪐 Orbit</span>
+            <span style="color:#9b9eb0">বাংলা · EN</span>
+          </div>
+          <div class="krow"><span class="key">Q</span><span class="key">W</span><span class="key">E</span><span class="key">R</span><span class="key">T</span><span class="key">Y</span><span class="key">U</span><span class="key">I</span><span class="key">O</span><span class="key">P</span></div><div class="krow"><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">F</span><span class="key">G</span><span class="key">H</span><span class="key">J</span><span class="key">K</span><span class="key">L</span></div><div class="krow"><span class="key key-mod">⇧</span><span class="key">Z</span><span class="key">X</span><span class="key">C</span><span class="key">V</span><span class="key">B</span><span class="key">N</span><span class="key">M</span><span class="key key-mod">⌫</span></div>
+          <div class="krow"><span class="key key-mod">Aa</span><span class="key key-space">space</span><span class="key key-accent">↵</span></div>
+        </div>
+        <footer class="card-foot">
+          <div class="chips"><span class="chip" style="background:#6e56cf"></span><span class="chip" style="background:#eeeff3"></span><span class="chip" style="background:#9b9eb0"></span><span class="chip" style="background:#212225"></span><span class="chip" style="background:#18191b"></span><span class="chip" style="background:#111113"></span></div>
+          <span class="src">github.com/radix-ui/colors</span>
+        </footer>
+      </article>
+</main>
+
+<footer class="note">
+  Palette sources: Catppuccin · Tokyo Night · Rosé Pine · Kanagawa · Nord · GitHub Primer ·
+  Dracula · Gruvbox · Everforest · Ayu · One Dark · Nightfox · Solarized · Palenight ·
+  Synthwave '84 · Vesper · Poimandres · Horizon · Vercel Geist · Linear · Radix.
+  Generated by <code>tools/build_themes.py</code>. Do not edit this file by hand.
+</footer>
+
+<script>
+  const cards = [...document.querySelectorAll('.card')];
+  const pills = [...document.querySelectorAll('.pill')];
+  const q = document.getElementById('q');
+  let family = 'all';
+
+  function paint() {
+    const needle = q.value.trim().toLowerCase();
+    for (const card of cards) {
+      const okFamily = family === 'all' || card.dataset.family === family;
+      const okText = !needle || card.dataset.theme.includes(needle) || card.dataset.family.includes(needle);
+      card.classList.toggle('hidden', !(okFamily && okText));
+    }
+  }
+
+  pills.forEach((pill) => pill.addEventListener('click', () => {
+    family = pill.dataset.family;
+    pills.forEach((p) => p.classList.toggle('active', p === pill));
+    paint();
+  }));
+  q.addEventListener('input', paint);
+
+  // Give each preview board its real token colors.
+  const tokens = {"MatteOrbit": {"panel": "#0f1013", "surface": "#181a1f", "key": "#21242b", "hover": "#30343e", "text": "#f4f5f8", "muted": "#969ba8", "accent": "#d71920", "border": "rgba(244,245,248,0.133)", "rounding": 10.0}, "LiquidGlass": {"panel": "rgba(20,29,46,0.910)", "surface": "rgba(255,255,255,0.078)", "key": "rgba(255,255,255,0.125)", "hover": "rgba(150,210,255,0.255)", "text": "#f0f8ff", "muted": "#b0cae6", "accent": "#70c4ff", "border": "rgba(240,248,255,0.133)", "rounding": 14.0}, "SnowdriftPolar": {"panel": "#ebf2fa", "surface": "#dce8f5", "key": "#fcfeff", "hover": "#d4e5f7", "text": "#182434", "muted": "#546a82", "accent": "#2676d2", "border": "rgba(24,36,52,0.157)", "rounding": 12.0}, "MaterialExpressive": {"panel": "#181620", "surface": "#242130", "key": "#2f2b3e", "hover": "#453e5c", "text": "#f5f0ff", "muted": "#b6add0", "accent": "#c0a6ff", "border": "rgba(245,240,255,0.133)", "rounding": 16.0}, "AmoledBlack": {"panel": "#000000", "surface": "#0a0a0c", "key": "#121216", "hover": "#24242c", "text": "#ffffff", "muted": "#8e929c", "accent": "#00d6a0", "border": "rgba(255,255,255,0.133)", "rounding": 10.0}, "CarmineRed": {"panel": "#140e0f", "surface": "#221416", "key": "#301a1d", "hover": "#482226", "text": "#faf0f0", "muted": "#ba9194", "accent": "#e5252a", "border": "rgba(250,240,240,0.133)", "rounding": 10.0}, "WarmOchre": {"panel": "#181510", "surface": "#262118", "key": "#342d20", "hover": "#483e2a", "text": "#fcf6e8", "muted": "#b8a886", "accent": "#e2b438", "border": "rgba(252,246,232,0.133)", "rounding": 10.0}, "CobaltSlate": {"panel": "#0f141c", "surface": "#18202e", "key": "#212c3e", "hover": "#304058", "text": "#ebf2fc", "muted": "#8ea2be", "accent": "#4284d6", "border": "rgba(235,242,252,0.133)", "rounding": 11.0}, "ChalkWhite": {"panel": "#eae6e1", "surface": "#ded8d1", "key": "#f8f6f2", "hover": "#d4cdc6", "text": "#1c1a18", "muted": "#6c665f", "accent": "#d71920", "border": "rgba(28,26,24,0.157)", "rounding": 10.0}, "EmeraldForest": {"panel": "#0e1612", "surface": "#16221c", "key": "#1e2e26", "hover": "#2c4236", "text": "#eafaf2", "muted": "#8cb09e", "accent": "#34d399", "border": "rgba(234,250,242,0.133)", "rounding": 11.0}, "BlushLilac": {"panel": "#f3ebf8", "surface": "#e8dcf2", "key": "#fdf9ff", "hover": "#e0d0ee", "text": "#301e3e", "muted": "#7a608c", "accent": "#9e5cd2", "border": "rgba(48,30,62,0.157)", "rounding": 15.0}, "CottonCandy": {"panel": "#faedf5", "surface": "#ece0f2", "key": "#fffafd", "hover": "#f2d6ea", "text": "#381e30", "muted": "#8a607a", "accent": "#d1529b", "border": "rgba(56,30,48,0.157)", "rounding": 16.0}, "SunsetPeach": {"panel": "#fcf0e8", "surface": "#f4e0d4", "key": "#fffaf6", "hover": "#f6d6c4", "text": "#3a2218", "muted": "#8e6652", "accent": "#d95f30", "border": "rgba(58,34,24,0.157)", "rounding": 14.0}, "FreshMint": {"panel": "#e8f6f0", "surface": "#d6eee4", "key": "#f8fefb", "hover": "#cae8da", "text": "#16342a", "muted": "#527e6e", "accent": "#188a66", "border": "rgba(22,52,42,0.157)", "rounding": 14.0}, "OceanTeal": {"panel": "#0c181c", "surface": "#12242a", "key": "#1a3038", "hover": "#26444e", "text": "#e8fafa", "muted": "#8ab8ba", "accent": "#2ac4be", "border": "rgba(232,250,250,0.133)", "rounding": 12.0}, "SakuraLight": {"panel": "#fef2f6", "surface": "#f8e2ea", "key": "#fffcfd", "hover": "#f6d6e2", "text": "#42202e", "muted": "#946676", "accent": "#cf3f78", "border": "rgba(66,32,46,0.157)", "rounding": 15.0}, "CatppuccinMocha": {"panel": "#1e1e2e", "surface": "#181825", "key": "#313244", "hover": "#45475a", "text": "#cdd6f4", "muted": "#a6adc8", "accent": "#cba6f7", "border": "rgba(205,214,244,0.133)", "rounding": 12.0}, "CatppuccinMacchiato": {"panel": "#24273a", "surface": "#1e2030", "key": "#363a4f", "hover": "#494d64", "text": "#cad3f5", "muted": "#a5adcb", "accent": "#c6a0f6", "border": "rgba(202,211,245,0.133)", "rounding": 12.0}, "CatppuccinFrappe": {"panel": "#303446", "surface": "#292c3c", "key": "#414559", "hover": "#51576d", "text": "#c6d0f5", "muted": "#a5adce", "accent": "#ca9ee6", "border": "rgba(198,208,245,0.133)", "rounding": 12.0}, "CatppuccinLatte": {"panel": "#eff1f5", "surface": "#e6e9ef", "key": "#ccd0da", "hover": "#bcc0cc", "text": "#4c4f69", "muted": "#6c6f85", "accent": "#8839ef", "border": "rgba(76,79,105,0.157)", "rounding": 12.0}, "TokyoNight": {"panel": "#1a1b26", "surface": "#16161e", "key": "#292e42", "hover": "#3b4261", "text": "#c0caf5", "muted": "#a9b1d6", "accent": "#7aa2f7", "border": "rgba(192,202,245,0.133)", "rounding": 11.0}, "TokyoNightStorm": {"panel": "#24283b", "surface": "#1f2335", "key": "#292e42", "hover": "#3b4261", "text": "#c0caf5", "muted": "#a9b1d6", "accent": "#7aa2f7", "border": "rgba(192,202,245,0.133)", "rounding": 11.0}, "TokyoNightDay": {"panel": "#e1e2e7", "surface": "#e0e3ee", "key": "#e6e8f0", "hover": "#d5d7e6", "text": "#3760bf", "muted": "#6172b0", "accent": "#2e7de9", "border": "rgba(55,96,191,0.157)", "rounding": 11.0}, "RosePineMain": {"panel": "#191724", "surface": "#1f1d2e", "key": "#26233a", "hover": "#403d52", "text": "#e0def4", "muted": "#908caa", "accent": "#c4a7e7", "border": "rgba(224,222,244,0.133)", "rounding": 12.0}, "RosePineMoon": {"panel": "#232136", "surface": "#2a273f", "key": "#393552", "hover": "#44415a", "text": "#e0def4", "muted": "#908caa", "accent": "#c4a7e7", "border": "rgba(224,222,244,0.133)", "rounding": 12.0}, "RosePineDawn": {"panel": "#faf4ed", "surface": "#fffaf3", "key": "#f2e9e1", "hover": "#dfdad9", "text": "#575279", "muted": "#797593", "accent": "#907aa9", "border": "rgba(87,82,121,0.157)", "rounding": 13.0}, "KanagawaWave": {"panel": "#1f1f28", "surface": "#16161d", "key": "#2a2a37", "hover": "#363646", "text": "#dcd7ba", "muted": "#a6a69c", "accent": "#957fb8", "border": "rgba(220,215,186,0.133)", "rounding": 11.0}, "KanagawaDragon": {"panel": "#181616", "surface": "#12120f", "key": "#282727", "hover": "#393836", "text": "#c5c9c5", "muted": "#a6a69c", "accent": "#8ba4b0", "border": "rgba(197,201,197,0.133)", "rounding": 11.0}, "KanagawaLotus": {"panel": "#f2ecbc", "surface": "#e5ddb0", "key": "#dcd5ac", "hover": "#d5cea3", "text": "#545464", "muted": "#716e61", "accent": "#4d699b", "border": "rgba(84,84,100,0.157)", "rounding": 12.0}, "NordFrost": {"panel": "#2e3440", "surface": "#3b4252", "key": "#434c5e", "hover": "#4c566a", "text": "#eceff4", "muted": "#d8dee9", "accent": "#88c0d0", "border": "rgba(236,239,244,0.133)", "rounding": 10.0}, "NordLight": {"panel": "#eceff4", "surface": "#e5e9f0", "key": "#d8dee9", "hover": "#c5cede", "text": "#2e3440", "muted": "#4c566a", "accent": "#5e81ac", "border": "rgba(46,52,64,0.157)", "rounding": 10.0}, "GitHubDark": {"panel": "#0d1117", "surface": "#010409", "key": "#161b22", "hover": "#21262d", "text": "#e6edf3", "muted": "#8b949e", "accent": "#58a6ff", "border": "rgba(230,237,243,0.133)", "rounding": 10.0}, "GitHubLight": {"panel": "#ffffff", "surface": "#f6f8fa", "key": "#eaeef2", "hover": "#dfe4ea", "text": "#1f2328", "muted": "#59636e", "accent": "#0969da", "border": "rgba(31,35,40,0.157)", "rounding": 10.0}, "DraculaNight": {"panel": "#282a36", "surface": "#21222c", "key": "#343746", "hover": "#44475a", "text": "#f8f8f2", "muted": "#9aa4d2", "accent": "#bd93f9", "border": "rgba(248,248,242,0.133)", "rounding": 12.0}, "DraculaAlucard": {"panel": "#fffbeb", "surface": "#f4efe0", "key": "#eae4d3", "hover": "#dfd9c8", "text": "#1f1f1f", "muted": "#6c664b", "accent": "#644ac9", "border": "rgba(31,31,31,0.157)", "rounding": 12.0}, "GruvboxDark": {"panel": "#282828", "surface": "#1d2021", "key": "#3c3836", "hover": "#504945", "text": "#ebdbb2", "muted": "#bdae93", "accent": "#fabd2f", "border": "rgba(235,219,178,0.133)", "rounding": 9.0}, "GruvboxLight": {"panel": "#fbf1c7", "surface": "#f2e5bc", "key": "#ebdbb2", "hover": "#d5c4a1", "text": "#3c3836", "muted": "#7c6f64", "accent": "#af3a03", "border": "rgba(60,56,54,0.157)", "rounding": 9.0}, "EverforestDark": {"panel": "#2d353b", "surface": "#232a2e", "key": "#343f44", "hover": "#3d484d", "text": "#d3c6aa", "muted": "#9da9a0", "accent": "#a7c080", "border": "rgba(211,198,170,0.133)", "rounding": 11.0}, "EverforestLight": {"panel": "#fdf6e3", "surface": "#f4f0d9", "key": "#efebd4", "hover": "#e6e2cc", "text": "#5c6a72", "muted": "#829181", "accent": "#6f7f00", "border": "rgba(92,106,114,0.157)", "rounding": 11.0}, "AyuMirage": {"panel": "#1f2430", "surface": "#1a1f29", "key": "#242936", "hover": "#323844", "text": "#cbccc6", "muted": "#8a94a7", "accent": "#ffcc66", "border": "rgba(203,204,198,0.133)", "rounding": 12.0}, "AyuLight": {"panel": "#fafafa", "surface": "#f3f4f5", "key": "#e9ebec", "hover": "#dfe2e4", "text": "#5c6166", "muted": "#8a9199", "accent": "#d16000", "border": "rgba(92,97,102,0.157)", "rounding": 12.0}, "OneDarkPro": {"panel": "#282c34", "surface": "#21252b", "key": "#31353f", "hover": "#393f4a", "text": "#d7dae0", "muted": "#8f97a6", "accent": "#61afef", "border": "rgba(215,218,224,0.133)", "rounding": 10.0}, "OneLight": {"panel": "#fafafa", "surface": "#f0f0f1", "key": "#e5e5e6", "hover": "#d8d8dd", "text": "#383a42", "muted": "#696c77", "accent": "#4078f2", "border": "rgba(56,58,66,0.157)", "rounding": 10.0}, "Nightfox": {"panel": "#192330", "surface": "#131a24", "key": "#212e3f", "hover": "#29394f", "text": "#cdcecf", "muted": "#8a97a8", "accent": "#719cd6", "border": "rgba(205,206,207,0.133)", "rounding": 11.0}, "Nordfox": {"panel": "#2e3440", "surface": "#232831", "key": "#39404f", "hover": "#444c5e", "text": "#cdcecf", "muted": "#a3adbe", "accent": "#81a1c1", "border": "rgba(205,206,207,0.133)", "rounding": 11.0}, "Dayfox": {"panel": "#f6f2ee", "surface": "#efe9e4", "key": "#fdfbf9", "hover": "#ece4e0", "text": "#3d2b5a", "muted": "#6f6478", "accent": "#2848a9", "border": "rgba(61,43,90,0.157)", "rounding": 11.0}, "SolarizedLight": {"panel": "#fdf6e3", "surface": "#eee8d5", "key": "#fffbee", "hover": "#e4dec8", "text": "#073642", "muted": "#5f7373", "accent": "#1f6fa8", "border": "rgba(7,54,66,0.157)", "rounding": 10.0}, "SolarizedDark": {"panel": "#002b36", "surface": "#073642", "key": "#0d4453", "hover": "#14505f", "text": "#e4ece9", "muted": "#93a1a1", "accent": "#2aa198", "border": "rgba(228,236,233,0.133)", "rounding": 10.0}, "MaterialPalenight": {"panel": "#292d3e", "surface": "#1b1e2b", "key": "#333747", "hover": "#444267", "text": "#d3d7ea", "muted": "#9ba2c6", "accent": "#c792ea", "border": "rgba(211,215,234,0.133)", "rounding": 12.0}, "Synthwave84": {"panel": "#262335", "surface": "#1e1b2c", "key": "#34294f", "hover": "#495495", "text": "#ffffff", "muted": "#a9b0dd", "accent": "#ff7edb", "border": "rgba(255,255,255,0.133)", "rounding": 12.0}, "Vesper": {"panel": "#101010", "surface": "#0a0a0a", "key": "#1a1a1a", "hover": "#262626", "text": "#ffffff", "muted": "#a0a0a0", "accent": "#ffc799", "border": "rgba(255,255,255,0.133)", "rounding": 12.0}, "Poimandres": {"panel": "#1b1e28", "surface": "#16181f", "key": "#252b37", "hover": "#2f3549", "text": "#d6dfef", "muted": "#8c96b8", "accent": "#5de4c7", "border": "rgba(214,223,239,0.133)", "rounding": 12.0}, "Horizon": {"panel": "#1c1e26", "surface": "#16161c", "key": "#232530", "hover": "#2e303e", "text": "#d5d8da", "muted": "#9598b8", "accent": "#e95678", "border": "rgba(213,216,218,0.133)", "rounding": 12.0}, "GeistDark": {"panel": "#0a0a0a", "surface": "#000000", "key": "#171717", "hover": "#262626", "text": "#ededed", "muted": "#a1a1a1", "accent": "#0072f5", "border": "rgba(237,237,237,0.133)", "rounding": 10.0}, "LinearDark": {"panel": "#08090a", "surface": "#0f1011", "key": "#191a1b", "hover": "#23252a", "text": "#f7f8f8", "muted": "#9a9ea6", "accent": "#7c83ff", "border": "rgba(247,248,248,0.133)", "rounding": 11.0}, "RadixDark": {"panel": "#111113", "surface": "#18191b", "key": "#212225", "hover": "#272a2d", "text": "#eeeff3", "muted": "#9b9eb0", "accent": "#6e56cf", "border": "rgba(238,239,243,0.133)", "rounding": 11.0}};
+  cards.forEach((card) => {
+    const tok = tokens[card.dataset.id];
+    card.querySelectorAll('.key').forEach((key) => {
+      const isAccent = key.classList.contains('key-accent');
+      const isMod = key.classList.contains('key-mod');
+      key.style.background = isAccent ? tok.accent : (isMod ? tok.surface : tok.key);
+      key.style.color = isAccent ? tok.panel : tok.text;
+      key.style.border = '1px solid ' + tok.border;
+      key.style.borderRadius = Math.min(tok.rounding, 18) + 'px';
+    });
+    const board = card.querySelector('.board');
+    board.style.boxShadow = '0 18px 40px -26px ' + tok.accent + '66, 0 10px 24px -18px #000';
+  });
+</script>
+</body>
+</html>

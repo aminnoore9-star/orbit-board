@@ -6,7 +6,7 @@ use crate::config::{backup_path, AppConfig};
 use crate::emoji;
 use crate::layouts::{load_custom_layouts, number_row_for, rows_for, CustomLayout, Language, LayerMode};
 use crate::marketplace::{DownloadState, ModelMarketplace};
-use crate::theme::{apply_theme, Palette, ThemeKind};
+use crate::theme::{apply_theme, Palette, ThemeFamily, ThemeKind};
 use crate::translit::{expand_shortcut, phonetic_to_bangla, romaji_to_hiragana};
 use crate::typer::Typer;
 use crate::voice::{VoiceEngine, VoiceMode};
@@ -302,6 +302,17 @@ impl eframe::App for OrbitBoardApp {
 
         egui::CentralPanel::default().show(ctx, |ui| {
             // === TOP HEADER BAR ===
+            // Tint the header with the active palette so every theme reads as a
+            // designed surface rather than a flat window.
+            let header_rect = egui::Rect::from_min_size(
+                ui.cursor().min,
+                Vec2::new(ui.available_width(), 30.0),
+            );
+            ui.painter().rect_filled(
+                header_rect,
+                palette.key_rounding + 4.0,
+                palette.top_bar_tint,
+            );
             ui.horizontal(|ui| {
                 ui.label(
                     RichText::new("🪐 Orbit Board")
@@ -317,7 +328,7 @@ impl eframe::App for OrbitBoardApp {
 
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     let mic_color = if self.voice.is_listening {
-                        Color32::from_rgb(235, 64, 52)
+                        palette.danger
                     } else {
                         palette.action_key_bg
                     };
@@ -1210,19 +1221,162 @@ impl OrbitBoardApp {
         }
     }
 
+    /// Pick a theme, preferring one from a different family than the current.
+    /// Cheap pseudo-randomness — no extra dependency just to shuffle 56 values.
+    fn random_theme(&self) -> ThemeKind {
+        let nanos = SystemTime::now()
+            .duration_since(SystemTime::UNIX_EPOCH)
+            .map(|d| d.subsec_nanos() as usize)
+            .unwrap_or(0);
+        let current = self.config.theme.family();
+        let pool: Vec<ThemeKind> = ThemeKind::all()
+            .iter()
+            .copied()
+            .filter(|t| t.family() != current)
+            .collect();
+        if pool.is_empty() {
+            return self.config.theme.next();
+        }
+        pool[nanos % pool.len()]
+    }
+
     fn render_settings(&mut self, ui: &mut egui::Ui, palette: Palette) {
         egui::ScrollArea::vertical().show(ui, |ui| {
-            ui.label(RichText::new(format!("🎨 Theme ({} built-in)", ThemeKind::COUNT)).strong());
+            // === THEME GALLERY ===
             ui.horizontal_wrapped(|ui| {
-                for &theme in ThemeKind::all() {
-                    if ui
-                        .selectable_label(self.config.theme == theme, theme.name())
-                        .clicked()
-                    {
-                        self.config.theme = theme;
-                    }
+                ui.label(
+                    RichText::new(format!(
+                        "🎨 Themes · {} palettes · {} families",
+                        ThemeKind::COUNT,
+                        ThemeFamily::COUNT
+                    ))
+                    .strong(),
+                );
+                if ui
+                    .small_button("◀")
+                    .on_hover_text("Previous theme")
+                    .clicked()
+                {
+                    self.config.theme = self.config.theme.previous();
+                    self.status = format!("Theme → {}", self.config.theme.name());
+                }
+                if ui
+                    .small_button("▶")
+                    .on_hover_text("Next theme")
+                    .clicked()
+                {
+                    self.config.theme = self.config.theme.next();
+                    self.status = format!("Theme → {}", self.config.theme.name());
+                }
+                if ui
+                    .small_button("🎲 Surprise me")
+                    .on_hover_text("Jump to a random theme from another family")
+                    .clicked()
+                {
+                    let picked = self.random_theme();
+                    self.config.theme = picked;
+                    self.status = format!("Theme → {}", self.config.theme.name());
                 }
             });
+            ui.label(
+                RichText::new(format!(
+                    "Now: {} · {} · ported from {}",
+                    self.config.theme.name(),
+                    self.config.theme.mode_label(),
+                    self.config.theme.source()
+                ))
+                .small()
+                .color(palette.muted_text),
+            );
+            ui.label(
+                RichText::new(
+                    "Every palette is checked for WCAG AA contrast in CI (text ≥ 4.5:1). \
+                     Full preview: docs/themes.html",
+                )
+                .small()
+                .color(palette.muted_text),
+            );
+            // Live token strip: accent, semantic colors, surfaces + glow/focus rings.
+            let tokens = self.config.theme.palette();
+            let (strip, _) = ui.allocate_exact_size(
+                Vec2::new(ui.available_width(), 30.0),
+                egui::Sense::hover(),
+            );
+            let painter = ui.painter();
+            let cy = strip.center().y;
+            let start = strip.left() + 12.0;
+            for (i, swatch) in [
+                tokens.accent,
+                tokens.success,
+                tokens.danger,
+                tokens.key_bg,
+                tokens.surface_bg,
+                tokens.panel_bg,
+            ]
+            .into_iter()
+            .enumerate()
+            {
+                let center = egui::pos2(start + i as f32 * 22.0, cy);
+                painter.circle_filled(center, 7.0, swatch);
+                painter.circle_stroke(center, 7.0, Stroke::new(1.0_f32, tokens.border));
+            }
+            painter.circle_stroke(
+                egui::pos2(start, cy),
+                11.5,
+                Stroke::new(2.0_f32, tokens.glow),
+            );
+            painter.circle_stroke(
+                egui::pos2(start + 6.0 * 22.0 + 6.0, cy),
+                6.0,
+                Stroke::new(2.0_f32, tokens.focus_ring),
+            );
+
+            for family in ThemeFamily::all() {
+                ui.add_space(6.0);
+                ui.horizontal_wrapped(|ui| {
+                    ui.label(RichText::new(family.label()).small().strong());
+                    ui.label(
+                        RichText::new(family.tagline())
+                            .small()
+                            .color(palette.muted_text),
+                    );
+                });
+                ui.horizontal_wrapped(|ui| {
+                    for theme in family.themes() {
+                        let selected = self.config.theme == theme;
+                        let p = theme.palette();
+                        // Each chip is painted in its own palette, so the gallery
+                        // previews all themes without a dedicated screenshot pass.
+                        let label = if selected {
+                            format!("✓ {}", theme.name())
+                        } else {
+                            format!("● {}", theme.name())
+                        };
+                        let chip = egui::Button::new(
+                            RichText::new(label).small().color(p.key_text),
+                        )
+                        .fill(if selected { p.accent_soft } else { p.key_bg })
+                        .stroke(Stroke::new(
+                            if selected { 1.4_f32 } else { 1.0_f32 },
+                            if selected { p.accent } else { p.border },
+                        ))
+                        .rounding(p.key_rounding.min(14.0));
+                        if ui
+                            .add(chip)
+                            .on_hover_text(format!(
+                                "{}\n{} theme\npalette: {}",
+                                theme.name(),
+                                theme.mode_label(),
+                                theme.source()
+                            ))
+                            .clicked()
+                        {
+                            self.config.theme = theme;
+                            self.status = format!("Theme → {}", theme.name());
+                        }
+                    }
+                });
+            }
 
             ui.separator();
             ui.label(RichText::new("⌨ Keyboard & Layout").strong());

@@ -2,7 +2,7 @@
 name = "orbit-board"
 version = "0.2.0"
 edition = "2021"
-description = "Orbit Board — Privacy-first, lightweight cross-platform keyboard (Windows, Linux, macOS) in Rust combining PixelBoard & Orbit Board features with 21+ languages, 22 themes, and Hybrid Voice Typing + ASR Model Marketplace."
+description = "Orbit Board — Privacy-first, lightweight cross-platform keyboard (Windows, Linux, macOS) in Rust combining PixelBoard & Orbit Board features with 21+ languages, 56 curated themes in 16 families, and Hybrid Voice Typing + ASR Model Marketplace."
 license = "Apache-2.0"
 authors = ["Orbit Board Contributors"]
 
