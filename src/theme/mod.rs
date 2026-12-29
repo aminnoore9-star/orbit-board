@@ -172,9 +172,9 @@ impl ThemeFamily {
     }
 
     /// The themes that belong to this family, in picker order.
-    pub fn themes(&self) -> impl Iterator<Item = ThemeKind> + 'static {
+    pub fn themes(&self) -> Vec<ThemeKind> {
         let family = *self;
-        ALL.iter().copied().filter(move |t| t.family() == family)
+        ALL.iter().copied().filter(|t| t.family() == family).collect()
     }
 }
 
@@ -243,7 +243,7 @@ impl ThemeKind {
     pub const COUNT: usize = ALL.len();
 
     /// Every theme, in picker order.
-    pub const fn all() -> &'static [ThemeKind] {
+    pub fn all() -> &'static [ThemeKind] {
         ALL
     }
 
@@ -383,7 +383,6 @@ pub fn apply_theme(ctx: &egui::Context, theme: ThemeKind) -> Palette {
 mod tests {
     use super::tokens::{composite, contrast_ratio, OPAQUE};
     use super::*;
-    use crate::theme::palettes;
 
     /// Must match `gates` in `tools/themes.json`.
     const TEXT_GATE: f32 = 4.5;
@@ -417,21 +416,17 @@ mod tests {
     fn families_partition_every_theme() {
         assert_eq!(ThemeFamily::all().len(), ThemeFamily::COUNT);
         assert_eq!(ThemeFamily::COUNT, 16);
-        let total: usize = ThemeFamily::all().iter().map(|f| f.themes().count()).sum();
+        let total: usize = ThemeFamily::all().iter().map(|f| f.themes().len()).sum();
         assert_eq!(total, ThemeKind::COUNT, "theme is missing from a family");
         for family in ThemeFamily::all() {
-            assert!(
-                family.themes().count() > 0,
-                "{:?} has no themes",
-                family
-            );
+            assert!(!family.themes().is_empty(), "{:?} has no themes", family);
         }
     }
 
     #[test]
     fn every_theme_meets_wcag_contrast_gates() {
         for &theme in ThemeKind::all() {
-            let spec = palettes::spec(theme);
+            let spec = super::palettes::spec(theme);
             let panel = composite(spec.bg, BACKDROP);
             let key = composite(spec.key, panel);
             let surface = composite(spec.surface, panel);
