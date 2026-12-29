@@ -1,4 +1,4 @@
-# Inno Setup script for building OrbitBoard-Setup.exe (Windows Installer)
+; Inno Setup script for building OrbitBoard-Setup.exe (Windows Installer)
 [Setup]
 AppName=Orbit Board
 AppVersion=0.2.0
