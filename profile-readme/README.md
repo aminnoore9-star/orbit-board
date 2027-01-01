@@ -96,12 +96,11 @@ extended clipboard and a local ASR model marketplace.
 ## 📊 GitHub stats
 
 <div align="center">
-  <img height="170" alt="stats" src="https://github-readme-stats.vercel.app/api?username=aminnoore9-star&show_icons=true&include_all_commits=true&rank_icon=github&hide_border=true&bg_color=1a1b26&title_color=7aa2f7&icon_color=bb9af7&text_color=c0caf5" />
-  <img height="170" alt="top languages" src="https://github-readme-stats.vercel.app/api/top-langs/?username=aminnoore9-star&layout=compact&langs_count=8&hide_border=true&bg_color=1a1b26&title_color=7aa2f7&text_color=c0caf5" />
+  <img alt="streak" src="https://streak-stats.demolab.com?user=aminnoore9-star&theme=tokyonight&hide_border=true&background=1a1b26&stroke=2a2e42&ring=bb9af7&fire=ff9e64&currStreakLabel=7aa2f7&sideLabels=c0caf5&dates=565f89&border_radius=14" />
 </div>
 
 <div align="center">
-  <img width="100%" alt="activity graph" src="https://github-readme-activity-graph.vercel.app/graph?username=aminnoore9-star&bg_color=1a1b26&color=c0caf5&line=7aa2f7&point=bb9af7&area=true&area_color=7aa2f7&hide_border=true&custom_title=Contribution%20graph" />
+  <sub>⚡ shipping in public since <b>2025</b> — every commit keeps Orbit Board a little sharper.</sub>
 </div>
 
 ---
