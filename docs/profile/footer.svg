@@ -25,11 +25,11 @@
     <circle cx="1060" cy="40" r="1.5" opacity="0.55"><animate attributeName="opacity" values="0.55;0.1;0.55" dur="6.8s" begin="1.4s" repeatCount="indefinite"/></circle>
   </g>
 
-  <path d="M0 96C120 60 240 132 360 118 480 104 600 40 720 52 840 64 960 128 1080 120 1140 116 1170 104 1200 96V180H0Z" fill="url(#waveA)"/>
-  <path d="M0 120C140 84 260 150 400 140 540 130 660 76 800 86 940 96 1060 148 1200 138V180H0Z" fill="#14161f"/>
+  <path d="M0 96C120 60 240 132 360 118 480 104 600 40 720 52 840 64 960 128 1080 120 1140 116 1170 104 1200 96V180H0Z" fill="#12141c"/>
+  <path d="M0 120C140 84 260 150 400 140 540 130 660 76 800 86 940 96 1060 148 1200 138V180H0Z" fill="#191c27"/>
   <path d="M0 96C120 60 240 132 360 118 480 104 600 40 720 52 840 64 960 128 1080 120 1140 116 1170 104 1200 96" fill="none" stroke="url(#waveB)" stroke-width="2"/>
 
   <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">
-    <text x="600" y="152" font-size="16" fill="#c0caf5" opacity="0.78">Thanks for stopping by — crafted with Rust 🦀 and far too much coffee</text>
+    <text x="600" y="156" font-size="15" fill="#c0caf5" opacity="0.78">Thanks for stopping by — crafted with Rust and far too much coffee</text>
   </g>
 </svg>

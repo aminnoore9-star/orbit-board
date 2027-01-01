@@ -39,7 +39,7 @@
       <feGaussianBlur stdDeviation="7"/>
     </filter>
     <filter id="glowText" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feGaussianBlur stdDeviation="4.5" result="b"/>
       <feMerge>
         <feMergeNode in="b"/>
         <feMergeNode in="SourceGraphic"/>
@@ -64,9 +64,9 @@
     <g transform="translate(985 160)">
       <g>
         <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="60s" repeatCount="indefinite"/>
-        <ellipse rx="150" ry="58" stroke="#7aa2f7" stroke-opacity="0.45" stroke-width="1.4"/>
-        <ellipse rx="118" ry="46" stroke="#bb9af7" stroke-opacity="0.38" stroke-width="1.2" transform="rotate(46)"/>
-        <ellipse rx="86" ry="86" stroke="#c0caf5" stroke-opacity="0.16" stroke-width="1"/>
+        <ellipse rx="150" ry="58" fill="none" stroke="#7aa2f7" stroke-opacity="0.45" stroke-width="1.4"/>
+        <ellipse rx="118" ry="46" fill="none" stroke="#bb9af7" stroke-opacity="0.38" stroke-width="1.2" transform="rotate(46)"/>
+        <ellipse rx="86" ry="86" fill="none" stroke="#c0caf5" stroke-opacity="0.16" stroke-width="1"/>
         <circle cx="150" cy="0" r="7" fill="#ffc799"/>
         <circle cx="-118" cy="0" r="5" fill="#7dcfff"/>
         <circle cx="0" cy="86" r="4" fill="#a7c080"/>
@@ -104,9 +104,9 @@
       <text x="72" y="262" font-size="21" fill="#c0caf5" opacity="0.86">Rust · Cross-platform desktop apps · Open source</text>
       <text x="72" y="292" font-size="17" fill="#565f89">building privacy-first software that speaks বাংলা &amp; every language</text>
 
-      <!-- blinking terminal cursor -->
-      <rect x="700" y="278" width="11" height="18" fill="#7dcfff">
-        <animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite"/>
+      <!-- blinking terminal cursor, right after the eyebrow -->
+      <rect x="303" y="102" width="9" height="16" fill="#7dcfff" opacity="0.95">
+        <animate attributeName="opacity" values="0.95;0;0.95" dur="1.1s" repeatCount="indefinite"/>
       </rect>
     </g>
   </g>
